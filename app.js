@@ -42,32 +42,71 @@
       "Patto inciso sul legno. Alla prossima indecisione, Rosaria."
   };
 
-  // --- Woodcut SVG Artwork Library ---
+  const DEALER_POKE_LINES = [
+    "Non fissarmi. Scegli i segni sul tavolo.",
+    "Le mie mani non tremano. Le tue?",
+    "Rosaria non si fida? Fa benissimo.",
+    "Gli occhi sulle carte, non sul Mazziere.",
+    "Fuori fa freddo. Qui almeno c'è fuoco."
+  ];
+
+  // --- Interactive Dealer Eye-Tracking & Poke ---
+  function trackDealerEyes(clientX, clientY) {
+    if (!dom.dealerPortrait) return;
+    const rect = dom.dealerPortrait.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height * 0.42;
+    const dx = clientX - cx;
+    const dy = clientY - cy;
+    const angle = Math.atan2(dy, dx);
+    const dist = Math.min(2.6, Math.hypot(dx, dy) / 65);
+    const x = Math.cos(angle) * dist;
+    const y = Math.sin(angle) * dist;
+    dom.dealerPortrait.style.setProperty("--eye-x", `${x.toFixed(2)}px`);
+    dom.dealerPortrait.style.setProperty("--eye-y", `${y.toFixed(2)}px`);
+  }
+
+  let pokeIndex = 0;
+  function handleDealerPoke() {
+    const prevMood = dom.dealerPortrait.getAttribute("data-mood") || "neutral";
+    setDealerMood("glare");
+    const line = DEALER_POKE_LINES[pokeIndex % DEALER_POKE_LINES.length];
+    pokeIndex += 1;
+    typeDealerLine(line);
+    setTimeout(() => {
+      if (dom.dealerPortrait.getAttribute("data-mood") === "glare") {
+        setDealerMood(prevMood === "glare" ? "neutral" : prevMood);
+      }
+    }, 1100);
+    sfx.woodTap();
+  }
+
+  // --- Solid-Black Woodblock SVG Artwork Library (Inscryption Style) ---
   const WOODCUT_ART = {
-    netflix: `<svg class="woodcut-svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="14" width="44" height="30" rx="3"/><rect x="15" y="19" width="34" height="20"/><polygon points="29,24 29,34 38,29" fill="currentColor"/><path d="M22 50h20M28 44l-2 6M36 44l2 6"/><path d="M18 9l3 3M46 9l-3 3"/></svg>`,
-    coccole: `<svg class="woodcut-svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M32 50S13 38 13 24a10 10 0 0 1 19-4.2A10 10 0 0 1 51 24c0 14-19 26-19 26Z"/><path d="M24 25c2.5-3 6.5-3 8 0s5.5 3 8 0"/><path d="M20 35h24"/></svg>`,
-    drink: `<svg class="woodcut-svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 14h32l-14 19v17M24 50h16"/><line x1="20" y1="22" x2="44" y2="22"/><path d="M38 10l6-4M23 11l-3-4"/></svg>`,
-    compass: `<svg class="woodcut-svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="22"/><polygon points="40,22 29,29 24,42 35,35" fill="currentColor" fill-opacity="0.22"/><polygon points="40,22 29,29 35,35" fill="currentColor"/><path d="M32 10v5M32 49v5M10 32h5M49 32h5"/></svg>`,
-    radio: `<svg class="woodcut-svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="22" width="44" height="28" rx="3"/><line x1="18" y1="22" x2="46" y2="10"/><circle cx="22" cy="36" r="6"/><line x1="34" y1="31" x2="47" y2="31"/><line x1="34" y1="37" x2="47" y2="37"/><line x1="34" y1="43" x2="47" y2="43"/></svg>`,
-    anchor: `<svg class="woodcut-svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="14" r="4"/><line x1="32" y1="18" x2="32" y2="48"/><line x1="22" y1="26" x2="42" y2="26"/><path d="M14 36c2 9 9 14 18 14s16-5 18-14"/><path d="M12 54c5-2 10 2 15 0s10 2 15 0 10 2 10 0"/></svg>`,
-    alley: `<svg class="woodcut-svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 54V28a18 18 0 0 1 36 0v26"/><path d="M22 54V32a10 10 0 0 1 20 0v22"/><circle cx="32" cy="24" r="3" fill="currentColor"/><line x1="10" y1="54" x2="54" y2="54"/></svg>`,
-    icecream: `<svg class="woodcut-svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 30l10 24 10-24Z"/><path d="M21 30a7 7 0 0 1 4-12 8 8 0 0 1 14 0 7 7 0 0 1 4 12Z"/><line x1="26" y1="38" x2="38" y2="38"/></svg>`,
-    cathedral: `<svg class="woodcut-svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 52V28l18-16 18 16v24Z"/><circle cx="32" cy="28" r="6"/><path d="M26 52V40a6 6 0 0 1 12 0v12"/><line x1="32" y1="7" x2="32" y2="12"/></svg>`,
-    walk: `<svg class="woodcut-svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="52" x2="18" y2="16"/><path d="M18 16h12l-3 7h-9"/><path d="M10 52h44"/><path d="M36 44c3-4 8-4 12 0"/><circle cx="48" cy="18" r="5"/></svg>`,
-    cart: `<svg class="woodcut-svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14h8l6 24h24l5-16H20"/><circle cx="26" cy="48" r="3.5"/><circle cx="45" cy="48" r="3.5"/></svg>`,
-    film: `<svg class="woodcut-svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="16" width="40" height="32" rx="2"/><line x1="20" y1="16" x2="20" y2="48"/><line x1="44" y1="16" x2="44" y2="48"/><line x1="12" y1="26" x2="20" y2="26"/><line x1="12" y1="38" x2="20" y2="38"/><line x1="44" y1="26" x2="52" y2="26"/><line x1="44" y1="38" x2="52" y2="38"/></svg>`,
-    kitchen: `<svg class="woodcut-svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 28h36v12a12 12 0 0 1-12 12H26a12 12 0 0 1-12-12V28Z"/><path d="M24 20c0-4 4-4 4-8M34 20c0-4 4-4 4-8"/><line x1="10" y1="28" x2="54" y2="28"/></svg>`,
-    lookout: `<svg class="woodcut-svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 40l6-12h24l8 12v8H12Z"/><circle cx="21" cy="48" r="4"/><circle cx="43" cy="48" r="4"/><path d="M46 14a7 7 0 1 1-7 7 5.5 5.5 0 0 0 7-7Z"/></svg>`,
-    plate: `<svg class="woodcut-svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="34" r="16"/><circle cx="32" cy="34" r="9"/><line x1="10" y1="16" x2="10" y2="48"/><line x1="54" y1="16" x2="54" y2="48"/></svg>`,
-    pastry: `<svg class="woodcut-svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 46h28v-8a14 14 0 0 0-28 0v8Z"/><circle cx="32" cy="18" r="4"/><path d="M14 50h36"/></svg>`,
-    book: `<svg class="woodcut-svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16h16a6 6 0 0 1 4 2 6 6 0 0 1 4-2h16v34H36a4 4 0 0 0-4 4 4 4 0 0 0-4-4H12V16Z"/><line x1="32" y1="18" x2="32" y2="50"/><circle cx="43" cy="31" r="3"/></svg>`,
-    music: `<svg class="woodcut-svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="44" r="6"/><circle cx="44" cy="38" r="6"/><path d="M28 44V16l22-4v26"/></svg>`,
-    croissant: `<svg class="woodcut-svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 38c3-11 13-17 18-17s15 6 18 17c-4 3-10 3-18 0-8 3-14 3-18 0Z"/><line x1="25" y1="23" x2="23" y2="39"/><line x1="39" y1="23" x2="41" y2="39"/><path d="M26 12c0 3 2 4 2 6M36 12c0 3 2 4 2 6"/></svg>`,
-    feast: `<svg class="woodcut-svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 16h14v10a7 7 0 0 1-14 0V16Z"/><line x1="25" y1="33" x2="25" y2="48"/><line x1="19" y1="48" x2="31" y2="48"/><path d="M40 16h14v10a7 7 0 0 1-14 0V16Z"/><line x1="47" y1="33" x2="47" y2="48"/><line x1="41" y1="48" x2="53" y2="48"/></svg>`,
-    coffee: `<svg class="woodcut-svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 26h26v14a11 11 0 0 1-11 11h-4a11 11 0 0 1-11-11V26Z"/><path d="M42 29h5a5 5 0 0 1 0 10h-5"/><path d="M23 19c0-3 2.5-4 2.5-7M31 19c0-3 2.5-4 2.5-7"/><line x1="14" y1="53" x2="44" y2="53"/></svg>`,
-    tree: `<svg class="woodcut-svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="32,10 18,30 46,30"/><polygon points="32,22 14,44 50,44"/><line x1="32" y1="44" x2="32" y2="55"/><line x1="22" y1="55" x2="42" y2="55"/></svg>`,
-    pizza: `<svg class="woodcut-svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18c11-5 25-5 36 0L32 54 14 18Z"/><path d="M17 24c9-3 21-3 30 0"/><circle cx="30" cy="31" r="2.5" fill="currentColor"/><circle cx="36" cy="38" r="2.5" fill="currentColor"/><circle cx="29" cy="42" r="2" fill="currentColor"/></svg>`,
-    camera: `<svg class="woodcut-svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22h10l4-6h12l4 6h10v26H12V22Z"/><circle cx="32" cy="35" r="8"/><circle cx="32" cy="35" r="2.5" fill="currentColor"/><circle cx="46" cy="27" r="1.5" fill="currentColor"/></svg>`
+    netflix: `<svg class="woodcut-svg" viewBox="0 0 64 64"><path fill="currentColor" fill-rule="evenodd" d="M8 14h48v32H8V14Zm6 6v20h36V20H14Z"/><polygon fill="currentColor" points="27,23 27,37 40,30"/><path fill="currentColor" d="M22 49h20v4H22zM18 8l6 5-3 2-5-5zM46 8l-6 5 3 2 5-5z"/></svg>`,
+    coccole: `<svg class="woodcut-svg" viewBox="0 0 64 64"><path fill="currentColor" fill-rule="evenodd" d="M32 54C20 44 10 34 10 22a11 11 0 0 1 22-3.5A11 11 0 0 1 54 22c0 12-10 22-22 32Zm-8-29c2.5-2.8 5.8-2.4 8 .6 2.2-3 5.5-3.4 8-.6-2.4 3.5-5.6 4.2-8 2-2.4 2.2-5.6 1.5-8-2Z"/></svg>`,
+    drink: `<svg class="woodcut-svg" viewBox="0 0 64 64"><path fill="currentColor" d="M13 13h38L35 34v16h9v4H20v-4h9V34L13 13Zm10 5 9 11 9-11H23Z"/><polygon fill="currentColor" points="40,6 47,4 43,11"/></svg>`,
+    compass: `<svg class="woodcut-svg" viewBox="0 0 64 64"><path fill="currentColor" fill-rule="evenodd" d="M32 7a25 25 0 1 0 0 50 25 25 0 0 0 0-50Zm0 6a19 19 0 1 1 0 38 19 19 0 0 1 0-38Z"/><polygon fill="currentColor" points="43,21 28,28 21,43 36,36"/><circle cx="32" cy="32" r="2.6" fill="#d8c094"/></svg>`,
+    radio: `<svg class="woodcut-svg" viewBox="0 0 64 64"><path fill="currentColor" fill-rule="evenodd" d="M8 22h48v30H8V22Zm13 15a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm13-9h16v4H34v-4Zm0 8h16v4H34v-4Zm0 8h12v4H34v-4Z"/><polygon fill="currentColor" points="16,22 48,7 50,11 20,22"/></svg>`,
+    anchor: `<svg class="woodcut-svg" viewBox="0 0 64 64"><path fill="currentColor" fill-rule="evenodd" d="M32 7a7 7 0 0 0-3 13.3V24h-9v5h9v17.4c-6.2-.8-10.7-4.5-12.5-10.2l-5.5 2c2.5 8.8 10 14.3 21 14.3s18.5-5.5 21-14.3l-5.5-2c-1.8 5.7-6.3 9.4-12.5 10.2V29h9v-5h-9v-3.7A7 7 0 0 0 32 7Zm0 4a3 3 0 1 1 0 6 3 3 0 0 1 0-6Z"/></svg>`,
+    alley: `<svg class="woodcut-svg" viewBox="0 0 64 64"><path fill="currentColor" fill-rule="evenodd" d="M10 56V27a22 22 0 0 1 44 0v29H40V32a8 8 0 0 0-16 0v24H10Zm22-37a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z"/></svg>`,
+    icecream: `<svg class="woodcut-svg" viewBox="0 0 64 64"><path fill="currentColor" d="M20 29h24L32 57 20 29Zm-1-3a9 9 0 0 1 5-14 10 10 0 0 1 16 0 9 9 0 0 1 5 14H19Z"/></svg>`,
+    cathedral: `<svg class="woodcut-svg" viewBox="0 0 64 64"><path fill="currentColor" fill-rule="evenodd" d="M30 6h4v6l18 15v29H12V27l18-15V6Zm2 14a7 7 0 1 0 0 14 7 7 0 0 0 0-14Zm-6 36V42a6 6 0 0 1 12 0v14H26Z"/></svg>`,
+    walk: `<svg class="woodcut-svg" viewBox="0 0 64 64"><path fill="currentColor" d="M14 54V14h19l-5 10h-9v30h-5Zm-6 0h48v4H8v-4ZM48 12a6 6 0 1 1 0 12 6 6 0 0 1 0-12Z"/></svg>`,
+    cart: `<svg class="woodcut-svg" viewBox="0 0 64 64"><path fill="currentColor" d="M8 12h11l6 24h23l7-18H21l-1.5-6H8Zm17 34a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm20 0a5 5 0 1 1 0 10 5 5 0 0 1 0-10Z"/></svg>`,
+    film: `<svg class="woodcut-svg" viewBox="0 0 64 64"><path fill="currentColor" fill-rule="evenodd" d="M10 14h44v36H10V14Zm13 5v26h18V19H23Zm-9 2v6h5v-6h-5Zm0 10v6h5v-6h-5Zm0 10v6h5v-6h-5Zm31-20v6h5v-6h-5Zm0 10v6h5v-6h-5Zm0 10v6h5v-6h-5Z"/></svg>`,
+    kitchen: `<svg class="woodcut-svg" viewBox="0 0 64 64"><path fill="currentColor" d="M9 28h46v5h-3v6a14 14 0 0 1-14 14H26A14 14 0 0 1 12 39v-6H9v-5Zm15-16c4 4 0 8 3 12h-5c-3-4 1-8-2-12h4Zm14 0c4 4 0 8 3 12h-5c-3-4 1-8-2-12h4Z"/></svg>`,
+    lookout: `<svg class="woodcut-svg" viewBox="0 0 64 64"><path fill="currentColor" fill-rule="evenodd" d="M17 27h26l9 13v9H10v-9l7-13Zm4 20a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm22 0a5 5 0 1 0 0 10 5 5 0 0 0 0-10ZM46 10a8 8 0 1 1-8 8 6.5 6.5 0 0 0 8-8Z"/></svg>`,
+    plate: `<svg class="woodcut-svg" viewBox="0 0 64 64"><path fill="currentColor" fill-rule="evenodd" d="M32 15a19 19 0 1 0 0 38 19 19 0 0 0 0-38Zm0 8a11 11 0 1 1 0 22 11 11 0 0 1 0-22ZM8 14h4v38H8V14Zm44 0h4v38h-4V14Z"/></svg>`,
+    pastry: `<svg class="woodcut-svg" viewBox="0 0 64 64"><path fill="currentColor" d="M14 44a18 18 0 0 1 36 0H14Zm18-26a5 5 0 1 1 0 10 5 5 0 0 1 0-10ZM10 48h44v5H10v-5Z"/></svg>`,
+    book: `<svg class="woodcut-svg" viewBox="0 0 64 64"><path fill="currentColor" fill-rule="evenodd" d="M10 14h18l4 4 4-4h18v38H35l-3 4-3-4H10V14Zm22 8v26h17V20H36l-4 2Zm-2 0-4-2H15v28h15V22Z"/><circle fill="#d8c094" cx="42" cy="33" r="4"/></svg>`,
+    music: `<svg class="woodcut-svg" viewBox="0 0 64 64"><path fill="currentColor" d="M27 42V13l26-5v29a8 8 0 1 1-5-7.4V17l-16 3v24a8 8 0 1 1-5-7.4Z"/></svg>`,
+    croissant: `<svg class="woodcut-svg" viewBox="0 0 64 64"><path fill="currentColor" d="M10 39c4-14 14-20 22-20s18 6 22 20c-6 4-14 4-22 0-8 4-16 4-22 0Zm15-29c3 4 0 7 2 10h-4c-2-3 1-6-2-10h4Zm14 0c3 4 0 7 2 10h-4c-2-3 1-6-2-10h4Z"/></svg>`,
+    feast: `<svg class="woodcut-svg" viewBox="0 0 64 64"><path fill="currentColor" d="M15 14h16v12a8 8 0 0 1-6 7.7V46h6v4H15v-4h6V33.7A8 8 0 0 1 15 26V14Zm22 0h16v12a8 8 0 0 1-6 7.7V46h6v4H37v-4h6V33.7A8 8 0 0 1 37 26V14Z"/></svg>`,
+    coffee: `<svg class="woodcut-svg" viewBox="0 0 64 64"><path fill="currentColor" d="M14 25h28v15a12 12 0 0 1-12 12h-4a12 12 0 0 1-12-12V25Zm28 4h6a6 6 0 0 1 0 12h-6v-4h5a2 2 0 0 0 0-4h-5v-4ZM21 10c4 4 0 8 3 12h-4c-3-4 1-8-3-12h4Zm11 0c4 4 0 8 3 12h-4c-3-4 1-8-3-12h4ZM12 54h34v4H12v-4Z"/></svg>`,
+    tree: `<svg class="woodcut-svg" viewBox="0 0 64 64"><path fill="currentColor" d="M32 7 16 29h10L12 47h17v10h6V47h17L38 29h10L32 7Z"/></svg>`,
+    pizza: `<svg class="woodcut-svg" viewBox="0 0 64 64"><path fill="currentColor" fill-rule="evenodd" d="M11 17c13-6 29-6 42 0L32 56 11 17Zm19 11a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm6 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg>`,
+    camera: `<svg class="woodcut-svg" viewBox="0 0 64 64"><path fill="currentColor" fill-rule="evenodd" d="M9 21h12l4-7h14l4 7h12v29H9V21Zm23 5a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 5a5 5 0 1 1 0 10 5 5 0 0 1 0-10Z"/></svg>`
   };
 
   function getSigilIcon(key) {
@@ -128,67 +167,79 @@
 
     ensureContext() {
       if (!this.enabled) return null;
-      if (!this.ctx) {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (AudioCtx) {
-          this.ctx = new AudioCtx();
+      try {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) {
+            this.ctx = new AudioCtx();
+          }
         }
+        if (this.ctx && this.ctx.state === "suspended") {
+          this.ctx.resume().catch(() => {});
+        }
+        if (this.ctx && !this.ambienceStarted) {
+          this.startCabinAmbience();
+        }
+        return this.ctx;
+      } catch {
+        return null;
       }
-      if (this.ctx && this.ctx.state === "suspended") {
-        this.ctx.resume().catch(() => {});
-      }
-      if (this.ctx && !this.ambienceStarted) {
-        this.startCabinAmbience();
-      }
-      return this.ctx;
     }
 
     startCabinAmbience() {
       if (!this.ctx || this.ambienceStarted) return;
-      this.ambienceStarted = true;
+      try {
+        this.ambienceStarted = true;
 
-      const master = this.ctx.createGain();
-      master.gain.setValueAtTime(0.0001, this.ctx.currentTime);
-      master.gain.exponentialRampToValueAtTime(this.enabled ? 0.032 : 0.0001, this.ctx.currentTime + 2.2);
-      master.connect(this.ctx.destination);
-      this.ambienceGain = master;
+        const master = this.ctx.createGain();
+        master.gain.setValueAtTime(0.0001, this.ctx.currentTime);
+        master.gain.exponentialRampToValueAtTime(this.enabled ? 0.032 : 0.0001, this.ctx.currentTime + 2.2);
+        master.connect(this.ctx.destination);
+        this.ambienceGain = master;
 
-      // Low warm wood-cabin harmonic drone (D2 + A2)
-      const freqs = [73.42, 110.0];
-      freqs.forEach((f, idx) => {
-        const osc = this.ctx.createOscillator();
-        const filter = this.ctx.createBiquadFilter();
-        const g = this.ctx.createGain();
-        osc.type = idx === 0 ? "triangle" : "sine";
-        osc.frequency.value = f;
-        filter.type = "lowpass";
-        filter.frequency.value = 180;
-        g.gain.value = idx === 0 ? 0.55 : 0.35;
-        osc.connect(filter);
-        filter.connect(g);
-        g.connect(master);
-        osc.start();
-      });
+        // Low warm wood-cabin harmonic drone (D2 + A2)
+        const freqs = [73.42, 110.0];
+        freqs.forEach((f, idx) => {
+          const osc = this.ctx.createOscillator();
+          const filter = this.ctx.createBiquadFilter();
+          const g = this.ctx.createGain();
+          osc.type = idx === 0 ? "triangle" : "sine";
+          osc.frequency.value = f;
+          filter.type = "lowpass";
+          filter.frequency.value = 180;
+          g.gain.value = idx === 0 ? 0.55 : 0.35;
+          osc.connect(filter);
+          filter.connect(g);
+          g.connect(master);
+          osc.start();
+        });
 
-      // Subtle random hearth crackle
-      this.crackleTimer = setInterval(() => {
-        if (!this.enabled || !this.ctx || this.ctx.state !== "running") return;
-        if (Math.random() > 0.52) {
-          this.playNoise(0.035, 1900 + Math.random() * 1400, 0.014, 0);
-        }
-      }, 950);
+        // Subtle random hearth crackle
+        this.crackleTimer = setInterval(() => {
+          if (!this.enabled || !this.ctx || this.ctx.state !== "running") return;
+          if (Math.random() > 0.52) {
+            this.playNoise(0.035, 1900 + Math.random() * 1400, 0.014, 0);
+          }
+        }, 950);
+      } catch {
+        // Ignore audio errors on restricted mobile browsers
+      }
     }
 
     setEnabled(next) {
       this.enabled = next;
-      if (!this.ctx) {
-        if (next) this.ensureContext();
-        return;
-      }
-      if (this.ambienceGain) {
-        const now = this.ctx.currentTime;
-        this.ambienceGain.gain.cancelScheduledValues(now);
-        this.ambienceGain.gain.setTargetAtTime(next ? 0.032 : 0.0001, now, 0.25);
+      try {
+        if (!this.ctx) {
+          if (next) this.ensureContext();
+          return;
+        }
+        if (this.ambienceGain) {
+          const now = this.ctx.currentTime;
+          this.ambienceGain.gain.cancelScheduledValues(now);
+          this.ambienceGain.gain.setTargetAtTime(next ? 0.032 : 0.0001, now, 0.25);
+        }
+      } catch {
+        // Ignore audio errors
       }
     }
 
@@ -199,48 +250,56 @@
     }
 
     playTone(freq, duration, type = "triangle", gainPeak = 0.08, delay = 0) {
-      const ctx = this.ensureContext();
-      if (!ctx) return;
-      const now = ctx.currentTime + delay;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = type;
-      osc.frequency.setValueAtTime(freq, now);
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(gainPeak, now + 0.015);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now);
-      osc.stop(now + duration + 0.02);
+      try {
+        const ctx = this.ensureContext();
+        if (!ctx) return;
+        const now = ctx.currentTime + delay;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(gainPeak, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      } catch {
+        // Ignore audio errors
+      }
     }
 
     playNoise(duration, filterFreq = 900, gainPeak = 0.06, delay = 0) {
-      const ctx = this.ensureContext();
-      if (!ctx) return;
-      const sampleCount = Math.floor(ctx.sampleRate * duration);
-      const buffer = ctx.createBuffer(1, sampleCount, ctx.sampleRate);
-      const data = buffer.getChannelData(0);
-      for (let i = 0; i < sampleCount; i++) {
-        data[i] = (Math.random() * 2 - 1) * (1 - i / sampleCount);
+      try {
+        const ctx = this.ensureContext();
+        if (!ctx) return;
+        const sampleCount = Math.floor(ctx.sampleRate * duration);
+        const buffer = ctx.createBuffer(1, sampleCount, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < sampleCount; i++) {
+          data[i] = (Math.random() * 2 - 1) * (1 - i / sampleCount);
+        }
+        const source = ctx.createBufferSource();
+        source.buffer = buffer;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = "bandpass";
+        filter.frequency.value = filterFreq;
+        filter.Q.value = 1.2;
+
+        const gain = ctx.createGain();
+        const now = ctx.currentTime + delay;
+        gain.gain.setValueAtTime(gainPeak, now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        source.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        source.start(now);
+      } catch {
+        // Ignore audio errors
       }
-      const source = ctx.createBufferSource();
-      source.buffer = buffer;
-
-      const filter = ctx.createBiquadFilter();
-      filter.type = "bandpass";
-      filter.frequency.value = filterFreq;
-      filter.Q.value = 1.2;
-
-      const gain = ctx.createGain();
-      const now = ctx.currentTime + delay;
-      gain.gain.setValueAtTime(gainPeak, now);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-
-      source.connect(filter);
-      filter.connect(gain);
-      gain.connect(ctx.destination);
-      source.start(now);
     }
 
     woodTap() {
@@ -583,8 +642,10 @@
           ${artHtml}
         </div>
 
-        <p class="card-subtitle">${escapeHtml(card.subtitle)}</p>
-        <p class="card-teaser">${escapeHtml(card.teaser)}</p>
+        <div class="card-copy-wrap">
+          <p class="card-subtitle">${escapeHtml(card.subtitle)}</p>
+          <p class="card-teaser">${escapeHtml(card.teaser)}</p>
+        </div>
 
         <div class="card-sigil-bar">
           <span class="sigil-chip">${getSigilIcon(primaryMood)} ${escapeHtml(moodLabel)}</span>
@@ -605,10 +666,9 @@
     const filterKey = group.dataset.filter;
     const value = button.dataset.value;
 
-    sfx.woodTap();
     state.filters[filterKey] = value;
 
-    group.querySelectorAll(".carved-token").forEach((opt) => {
+    group.querySelectorAll(".wood-totem, .parchment-chit, .map-scrap").forEach((opt) => {
       opt.classList.toggle("selected", opt === button);
     });
 
@@ -617,6 +677,8 @@
     if (allSelected && state.currentLine === DEALER_LINES.welcome) {
       typeDealerLine(DEALER_LINES.ready);
     }
+
+    sfx.woodTap();
   }
 
   function startDraw() {
@@ -643,7 +705,7 @@
 
     document.querySelectorAll("[data-filter]").forEach((group) => {
       const key = group.dataset.filter;
-      group.querySelectorAll(".carved-token").forEach((opt) => {
+      group.querySelectorAll(".wood-totem, .parchment-chit, .map-scrap").forEach((opt) => {
         opt.classList.toggle("selected", opt.dataset.value === state.filters[key]);
       });
     });
@@ -727,7 +789,6 @@
 
     state.sacrificeUsed = true;
     setDealerMood("sacrifice");
-    sfx.sacrifice();
 
     const exclude = state.drawnCards.map((c) => c.id);
     const { cards } = scoreAndDraw(1, exclude);
@@ -737,6 +798,7 @@
 
     dom.revealCard.classList.remove("is-flipped");
     typeDealerLine(DEALER_LINES.sacrifice);
+    sfx.sacrifice();
 
     setTimeout(() => {
       openRevealStep(replacement);
@@ -746,7 +808,6 @@
   function handleCompleteChallenge() {
     if (!state.selectedCard) return;
 
-    sfx.sealPact();
     setDealerMood("neutral");
 
     progress.streak += 1;
@@ -791,6 +852,7 @@
 
     showStep(dom.stepComplete);
     typeDealerLine(DEALER_LINES.complete);
+    sfx.sealPact();
   }
 
   function resetToQuestions() {
@@ -802,7 +864,6 @@
 
   // --- Ledger Modal ---
   function openLedgerModal() {
-    sfx.woodTap();
     dom.ledgerStreak.textContent = String(progress.streak);
     dom.ledgerTally.innerHTML = renderTallyHTML(progress.streak);
 
@@ -844,6 +905,7 @@
     }
 
     dom.ledgerModal.classList.remove("hidden");
+    sfx.woodTap();
   }
 
   function closeLedgerModal() {
@@ -851,7 +913,7 @@
   }
 
   // --- Bind Events ---
-  document.querySelectorAll(".carved-token").forEach((btn) => {
+  document.querySelectorAll(".wood-totem, .parchment-chit, .map-scrap").forEach((btn) => {
     btn.addEventListener("click", () => handleFilterClick(btn));
   });
 
@@ -859,21 +921,21 @@
   dom.randomBtn.addEventListener("click", handleRandomDestiny);
 
   dom.backToQuestionsBtn.addEventListener("click", () => {
-    sfx.woodTap();
     setDealerMood("neutral");
     showStep(dom.stepQuestions);
     typeDealerLine(DEALER_LINES.ready);
+    sfx.woodTap();
   });
 
   dom.completeBtn.addEventListener("click", handleCompleteChallenge);
   dom.sacrificeBtn.addEventListener("click", handleSacrifice);
   dom.cancelRevealBtn.addEventListener("click", () => {
-    sfx.woodTap();
     resetToQuestions();
+    sfx.woodTap();
   });
   dom.newNightBtn.addEventListener("click", () => {
-    sfx.woodTap();
     resetToQuestions();
+    sfx.woodTap();
   });
 
   dom.dealerBox.addEventListener("click", finishTypingNow);
@@ -883,6 +945,21 @@
       finishTypingNow();
     }
   });
+
+  dom.dealerPortrait.addEventListener("click", handleDealerPoke);
+  dom.dealerPortrait.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      handleDealerPoke();
+    }
+  });
+
+  window.addEventListener("pointermove", (e) => {
+    trackDealerEyes(e.clientX, e.clientY);
+  }, { passive: true });
+  window.addEventListener("pointerdown", (e) => {
+    trackDealerEyes(e.clientX, e.clientY);
+  }, { passive: true });
 
   dom.sfxToggle.addEventListener("click", () => {
     progress.sfxEnabled = !progress.sfxEnabled;

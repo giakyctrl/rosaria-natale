@@ -1,12 +1,14 @@
-const CACHE_NAME = "il-tavolo-v2";
+const CACHE_NAME = "il-tavolo-v4";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",
-  "./style.css",
-  "./app.js",
-  "./cards.js",
+  "./style.css?v=4",
+  "./app.js?v=4",
+  "./cards.js?v=4",
   "./manifest.webmanifest",
   "./assets/dealer.jpg",
+  "./assets/table-wood.jpg",
+  "./assets/parchment.jpg",
   "./assets/icon-192.png",
   "./assets/icon-512.png"
 ];
@@ -34,7 +36,6 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Network-first so updates on GitHub Pages appear promptly, with offline cache fallback
   event.respondWith(
     fetch(event.request)
       .then((response) => {

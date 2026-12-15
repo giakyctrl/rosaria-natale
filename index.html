@@ -15,39 +15,48 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Special+Elite&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Special+Elite&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./style.css" />
+  <link rel="stylesheet" href="./style.css?v=4" />
 </head>
 <body>
+  <!-- Inline SVG filter for organic hand-cut Inscryption edges -->
+  <svg class="sr-only" aria-hidden="true" width="0" height="0">
+    <defs>
+      <filter id="insc-rough" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.4" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <div class="cabin-backdrop" aria-hidden="true"></div>
+  <div class="table-surface" aria-hidden="true"></div>
   <canvas id="ambient-canvas" class="ambient-canvas" aria-hidden="true"></canvas>
   <div class="cabin-vignette" aria-hidden="true"></div>
-  <div class="cabin-grain" aria-hidden="true"></div>
 
   <div class="app-shell">
-    <!-- Top HUD -->
+    <!-- Minimal Carved Timber Top Bar -->
     <header class="hud-bar">
       <div class="brand-mark">
-        <span class="brand-sigil" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
-            <polygon points="12 2 21 19 3 19" />
-            <circle cx="12" cy="13" r="2.6" />
-          </svg>
-        </span>
+        <svg class="brand-eye" viewBox="0 0 28 24" width="22" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <polygon points="14,2 26,21 2,21" />
+          <circle cx="14" cy="14" r="3" fill="currentColor" />
+        </svg>
         <div class="brand-text">
-          <span class="brand-title">IL TAVOLO DEL MAZZIERE</span>
-          <span class="brand-sub">Natale · Per Rosaria</span>
+          <span class="brand-title">IL TAVOLO</span>
+          <span class="brand-sub">Per Rosaria</span>
         </div>
       </div>
 
       <div class="hud-actions">
         <button
           id="streak-btn"
-          class="hud-pill"
+          class="hud-carved-btn"
           type="button"
           aria-label="Apri intagli sul tavolo e carte jolly"
-          title="Intagli sul tavolo e Carte Jolly"
+          title="Intagli sul tavolo"
         >
           <span class="candle-icon" aria-hidden="true">
             <span class="candle-flame"></span>
@@ -59,18 +68,17 @@
 
         <button
           id="sfx-toggle"
-          class="hud-icon-btn"
+          class="hud-carved-btn hud-carved-btn--icon"
           type="button"
           aria-pressed="true"
-          aria-label="Attiva o disattiva effetti sonori"
-          title="Suoni del tavolo"
+          aria-label="Attiva o disattiva audio"
+          title="Audio del tavolo"
         >
-          <svg id="sfx-icon-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg id="sfx-icon-on" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
             <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
           </svg>
-          <svg id="sfx-icon-off" class="hidden" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg id="sfx-icon-off" class="hidden" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
             <line x1="23" y1="9" x2="17" y2="15"></line>
             <line x1="17" y1="9" x2="23" y2="15"></line>
@@ -79,10 +87,18 @@
       </div>
     </header>
 
-    <!-- Cabin Stage & Dealer -->
+    <!-- Leshy / Mazziere Cabin Presence (Interactive & Eye-Tracking) -->
     <section class="dealer-stage" aria-live="polite">
-      <div id="dealer-portrait" class="dealer-cabin" data-mood="neutral" aria-hidden="true">
-        <div class="cabin-candle-prop">
+      <div
+        id="dealer-portrait"
+        class="dealer-cabin"
+        data-mood="neutral"
+        role="button"
+        tabindex="0"
+        aria-label="Il Mazziere — tocca per provocarlo"
+        title="Il Mazziere ti osserva"
+      >
+        <div class="cabin-candle-prop" aria-hidden="true">
           <div class="prop-glow"></div>
           <div class="prop-flame"></div>
           <div class="prop-wick"></div>
@@ -90,187 +106,129 @@
         </div>
 
         <div class="dealer-frame">
-          <img
-            src="./assets/dealer.jpg"
-            alt=""
-            class="dealer-img"
-            loading="eager"
-            decoding="async"
-          />
-          <div class="dealer-aura"></div>
+          <div class="dealer-sprite">
+            <img
+              src="./assets/dealer.jpg"
+              alt=""
+              class="dealer-img"
+              loading="eager"
+              decoding="async"
+            />
+            <div class="dealer-eyes" aria-hidden="true">
+              <span class="eye-socket left"><span class="eye-pupil"></span></span>
+              <span class="eye-socket right"><span class="eye-pupil"></span></span>
+            </div>
+          </div>
+          <div class="dealer-aura" aria-hidden="true"></div>
         </div>
       </div>
 
-      <div id="dealer-box" class="dealer-dialogue" role="button" tabindex="0" title="Tocca per completare il testo">
-        <div class="dialogue-head">
-          <span class="dealer-tag">IL MAZZIERE</span>
-          <span class="dialogue-caret" aria-hidden="true">▾</span>
-        </div>
+      <div id="dealer-box" class="dealer-dialogue" role="button" tabindex="0" title="Tocca per completare">
         <p id="dealer-text" class="dealer-text"></p>
       </div>
     </section>
 
-    <!-- Main Wooden Game Board -->
-    <main class="table-board">
-      <span class="board-rivet tl" aria-hidden="true"></span>
-      <span class="board-rivet tr" aria-hidden="true"></span>
-      <span class="board-rivet bl" aria-hidden="true"></span>
-      <span class="board-rivet br" aria-hidden="true"></span>
-
-      <!-- STEP 1: Ritual Artifacts (Mood, Budget, Mezzo) -->
+    <!-- Tabletop Play Area (directly on the wood planks) -->
+    <main class="table-playfield">
+      <!-- STEP 1: Carved Totems, Blood Drops & Torn Map Scraps -->
       <section id="step-questions" class="stage-panel active" aria-labelledby="questions-heading">
-        <h1 id="questions-heading" class="sr-only">Prepara la mano: animo, offerta e mezzo</h1>
+        <h1 id="questions-heading" class="sr-only">Scegli animo, offerta e mezzo</h1>
 
-        <div class="ritual-grid">
-          <fieldset class="totem-slab">
-            <legend class="slab-legend">
-              <span class="slab-roman">I</span> Scegli il Totem dell'Animo
-            </legend>
-            <div class="token-row" data-filter="mood">
-              <button type="button" class="carved-token" data-value="chill">
-                <span class="token-glyph" aria-hidden="true">
-                  <svg viewBox="0 0 32 32" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.8 6.8 0 0 0 9.8 9.8Z" />
-                    <path d="M23 5v3M21.5 6.5h3" />
-                  </svg>
-                </span>
-                <span class="token-copy">
-                  <span class="opt-title">Pigro / Chill</span>
-                  <span class="opt-desc">Poca fatica, tanta resa</span>
-                </span>
+        <div class="ritual-table">
+          <div class="ritual-row">
+            <span class="ritual-heading">I · TOTEM DELL'ANIMO</span>
+            <div class="totem-grid" data-filter="mood">
+              <button type="button" class="wood-totem" data-value="chill">
+                <svg class="totem-art" viewBox="0 0 40 40" aria-hidden="true">
+                  <path fill="currentColor" d="M25 7c-7.2 0-13 5.8-13 13s5.8 13 13 13c2.5 0 4.8-.7 6.8-1.9-5.4-.5-9.6-5-9.6-10.6 0-5.8 4.4-10.5 10-10.9A12.9 12.9 0 0 0 25 7Z" />
+                  <polygon fill="currentColor" points="11,9 12.5,12.5 16,13.5 12.5,14.5 11,18 9.5,14.5 6,13.5 9.5,12.5" />
+                </svg>
+                <span class="totem-label">Chill</span>
               </button>
 
-              <button type="button" class="carved-token" data-value="curioso">
-                <span class="token-glyph" aria-hidden="true">
-                  <svg viewBox="0 0 32 32" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="16" cy="16" r="11" />
-                    <polygon points="19.5 12.5 14 14 12.5 19.5 18 18 19.5 12.5" />
-                  </svg>
-                </span>
-                <span class="token-copy">
-                  <span class="opt-title">Curioso / Giro</span>
-                  <span class="opt-desc">Voglia di muoversi</span>
-                </span>
+              <button type="button" class="wood-totem" data-value="curioso">
+                <svg class="totem-art" viewBox="0 0 40 40" aria-hidden="true">
+                  <path fill="currentColor" fill-rule="evenodd" d="M20 5a15 15 0 1 0 0 30 15 15 0 0 0 0-30Zm0 4a11 11 0 1 1 0 22 11 11 0 0 1 0-22Z" />
+                  <polygon fill="currentColor" points="27,13 18,17 13,27 22,23" />
+                </svg>
+                <span class="totem-label">Curioso</span>
               </button>
 
-              <button type="button" class="carved-token" data-value="cazzeggio">
-                <span class="token-glyph" aria-hidden="true">
-                  <svg viewBox="0 0 32 32" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M8 14a8 8 0 1 1 16 0c0 3.2-1.7 5.2-3 6.2V24H11v-3.8C9.7 19.2 8 17.2 8 14Z" />
-                    <circle cx="13" cy="14" r="1.4" fill="currentColor" />
-                    <circle cx="19" cy="14" r="1.4" fill="currentColor" />
-                    <path d="M13 24v3M16 24v3M19 24v3" />
-                  </svg>
-                </span>
-                <span class="token-copy">
-                  <span class="opt-title">Cazzeggio / Assurdo</span>
-                  <span class="opt-desc">Zero logica, solo ridere</span>
-                </span>
+              <button type="button" class="wood-totem" data-value="cazzeggio">
+                <svg class="totem-art" viewBox="0 0 40 40" aria-hidden="true">
+                  <path fill="currentColor" fill-rule="evenodd" d="M20 6c-6.6 0-12 4.8-12 11.2 0 3.7 1.8 6.4 4.2 8.1V32h15.6v-6.7c2.4-1.7 4.2-4.4 4.2-8.1C32 10.8 26.6 6 20 6Zm-4.5 13a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2Zm9 0a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2Zm-4.5 3 2 3h-4l2-3Z" />
+                </svg>
+                <span class="totem-label">Assurdo</span>
               </button>
             </div>
-          </fieldset>
+          </div>
 
-          <fieldset class="totem-slab">
-            <legend class="slab-legend">
-              <span class="slab-roman">II</span> Pesa l'Offerta sulla Bilancia
-            </legend>
-            <div class="token-row" data-filter="budget">
-              <button type="button" class="carved-token" data-value="zero">
-                <span class="token-glyph" aria-hidden="true">
-                  <svg viewBox="0 0 32 32" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
-                    <circle cx="16" cy="16" r="10" />
-                    <line x1="9" y1="23" x2="23" y2="9" />
-                  </svg>
-                </span>
-                <span class="token-copy">
-                  <span class="opt-title">Zero (€0)</span>
-                  <span class="opt-desc">Tasche cucite</span>
-                </span>
+          <div class="ritual-row">
+            <span class="ritual-heading">II · OFFERTA</span>
+            <div class="totem-grid" data-filter="budget">
+              <button type="button" class="parchment-chit" data-value="zero">
+                <svg class="chit-art" viewBox="0 0 32 32" aria-hidden="true">
+                  <path fill="currentColor" fill-rule="evenodd" d="M16 4a12 12 0 1 0 0 24 12 12 0 0 0 0-24ZM9 23 23 9l2 2L11 25l-2-2Z" />
+                </svg>
+                <span class="chit-label">€0</span>
               </button>
 
-              <button type="button" class="carved-token" data-value="leggero">
-                <span class="token-glyph" aria-hidden="true">
-                  <svg viewBox="0 0 32 32" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                    <circle cx="16" cy="16" r="10" />
-                    <path d="M16 10v12M13 13h4.5a2 2 0 0 1 0 4H14a2 2 0 0 0 0 4h5" />
-                  </svg>
-                </span>
-                <span class="token-copy">
-                  <span class="opt-title">Leggero (&lt; 15€)</span>
-                  <span class="opt-desc">Un drink o uno sfizio</span>
-                </span>
+              <button type="button" class="parchment-chit" data-value="leggero">
+                <svg class="chit-art" viewBox="0 0 32 32" aria-hidden="true">
+                  <path fill="currentColor" d="M16 4C16 4 7 15 7 20.5a9 9 0 0 0 18 0C25 15 16 4 16 4Zm-3.2 18c-.5-2.1.4-5 2-7.2-.2 2.6.6 5.2 2 6.8-1.4 1.1-3.1 1.4-4 .4Z" />
+                </svg>
+                <span class="chit-label">&lt; 15€</span>
               </button>
 
-              <button type="button" class="carved-token" data-value="senza_freni">
-                <span class="token-glyph" aria-hidden="true">
-                  <svg viewBox="0 0 32 32" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                    <path d="M11 16c-3 0-5-2-5-4.5S8 7 11 7c2.6 0 4 2 5 4.5C17 9 18.4 7 21 7c3 0 5 2 5 4.5S24 16 21 16c-2.6 0-4-2-5-4.5C15 14 13.6 16 11 16Z" transform="translate(0 4.5)" />
-                  </svg>
-                </span>
-                <span class="token-copy">
-                  <span class="opt-title">Senza freni</span>
-                  <span class="opt-desc">Stasera non si guarda</span>
-                </span>
+              <button type="button" class="parchment-chit" data-value="senza_freni">
+                <svg class="chit-art" viewBox="0 0 32 32" aria-hidden="true">
+                  <path fill="currentColor" d="M8 6h16l-2 9c-.7 3.2-2.8 5.2-5 5.8V26h5v3H10v-3h5v-5.2c-2.2-.6-4.3-2.6-5-5.8L8 6Z" />
+                </svg>
+                <span class="chit-label">Libero</span>
               </button>
             </div>
-          </fieldset>
+          </div>
 
-          <fieldset class="totem-slab">
-            <legend class="slab-legend">
-              <span class="slab-roman">III</span> Il Segno del Viaggio
-            </legend>
-            <div class="token-row token-row--two" data-filter="car">
-              <button type="button" class="carved-token" data-value="false">
-                <span class="token-glyph" aria-hidden="true">
-                  <svg viewBox="0 0 32 32" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                    <ellipse cx="12" cy="13" rx="3" ry="5" />
-                    <ellipse cx="20" cy="19" rx="3" ry="5" />
-                    <circle cx="12" cy="21" r="1.4" fill="currentColor" />
-                    <circle cx="20" cy="11" r="1.4" fill="currentColor" />
-                  </svg>
-                </span>
-                <span class="token-copy">
-                  <span class="opt-title">A piedi</span>
-                  <span class="opt-desc">Solo gambe o casa</span>
-                </span>
+          <div class="ritual-row">
+            <span class="ritual-heading">III · VIAGGIO</span>
+            <div class="totem-grid totem-grid--two" data-filter="car">
+              <button type="button" class="map-scrap" data-value="false">
+                <svg class="chit-art" viewBox="0 0 32 32" aria-hidden="true">
+                  <ellipse fill="currentColor" cx="11" cy="12" rx="3.4" ry="5.6" />
+                  <circle fill="currentColor" cx="11" cy="21" r="2.2" />
+                  <ellipse fill="currentColor" cx="21" cy="18" rx="3.4" ry="5.6" />
+                  <circle fill="currentColor" cx="21" cy="27" r="2.2" />
+                </svg>
+                <span class="chit-label">A piedi</span>
               </button>
 
-              <button type="button" class="carved-token" data-value="true">
-                <span class="token-glyph" aria-hidden="true">
-                  <svg viewBox="0 0 32 32" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="11" cy="16" r="5" />
-                    <path d="M16 16h10v4M22 16v3" />
-                  </svg>
-                </span>
-                <span class="token-copy">
-                  <span class="opt-title">Macchina pronta</span>
-                  <span class="opt-desc">Chiavi sul tavolo</span>
-                </span>
+              <button type="button" class="map-scrap" data-value="true">
+                <svg class="chit-art" viewBox="0 0 32 32" aria-hidden="true">
+                  <path fill="currentColor" fill-rule="evenodd" d="M10 9a7 7 0 1 0 5.6 11.2H22v3h3v-3h3v-4H15.6A7 7 0 0 0 10 9Zm0 4a3 3 0 1 1 0 6 3 3 0 0 1 0-6Z" />
+                </svg>
+                <span class="chit-label">In auto</span>
               </button>
             </div>
-          </fieldset>
+          </div>
         </div>
 
         <div class="table-actions">
-          <button id="draw-btn" type="button" class="bell-btn" disabled>
-            <span class="bell-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
-                <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
-              </svg>
-            </span>
-            <span>Suona e Pesca 3 Carte</span>
+          <button id="draw-btn" type="button" class="brass-bell-btn" disabled>
+            <svg class="bell-svg" viewBox="0 0 28 28" width="22" height="22" aria-hidden="true">
+              <path fill="currentColor" d="M14 3c-.9 0-1.6.7-1.6 1.6v.6A7.5 7.5 0 0 0 6.5 12.5c0 4.6-2 6.8-3 7.8v1.7h21v-1.7c-1-1-3-3.2-3-7.8A7.5 7.5 0 0 0 15.6 5.2v-.6C15.6 3.7 14.9 3 14 3Zm-3 20a3 3 0 0 0 6 0h-6Z" />
+            </svg>
+            <span>Suona e Pesca</span>
           </button>
-          <button id="random-btn" type="button" class="ghost-btn">
-            Lascia scegliere al destino (Casuale)
+          <button id="random-btn" type="button" class="etched-link">
+            Scegli tu per noi
           </button>
         </div>
       </section>
 
-      <!-- STEP 2: 3 Carved Board Slots with Woodcut Cards -->
+      <!-- STEP 2: 3 Carved Slots on the Wood Planks -->
       <section id="step-draw" class="stage-panel hidden" aria-labelledby="draw-heading">
         <div class="panel-header">
-          <h2 id="draw-heading" class="panel-title">Scegli una carta dal tavolo</h2>
+          <h2 id="draw-heading" class="panel-title">Scegli una Carta</h2>
           <p id="filter-summary" class="panel-subtitle"></p>
         </div>
 
@@ -279,7 +237,7 @@
         </div>
 
         <div class="table-footer-actions">
-          <button id="back-to-questions-btn" type="button" class="ghost-btn">
+          <button id="back-to-questions-btn" type="button" class="etched-link">
             ← Cambia i segni sul tavolo
           </button>
         </div>
@@ -291,38 +249,29 @@
 
         <div class="reveal-wrapper">
           <div id="reveal-card" class="reveal-card">
-            <!-- Front / Occult Card Back -->
+            <!-- Occult Card Back -->
             <div class="reveal-face reveal-face--front">
               <div class="occult-back">
-                <svg viewBox="0 0 120 120" width="94" height="94" class="occult-sigil" aria-hidden="true">
-                  <polygon points="60,12 108,96 12,96" fill="none" stroke="currentColor" stroke-width="3" />
-                  <circle cx="60" cy="68" r="18" fill="none" stroke="currentColor" stroke-width="2.5" />
-                  <circle cx="60" cy="68" r="6" fill="currentColor" />
-                  <line x1="60" y1="26" x2="60" y2="42" stroke="currentColor" stroke-width="2" />
+                <svg viewBox="0 0 120 120" width="90" height="90" class="occult-sigil" aria-hidden="true">
+                  <polygon points="60,10 110,98 10,98" fill="none" stroke="currentColor" stroke-width="4" />
+                  <circle cx="60" cy="69" r="18" fill="none" stroke="currentColor" stroke-width="3" />
+                  <circle cx="60" cy="69" r="7" fill="currentColor" />
                 </svg>
                 <span id="reveal-front-title" class="occult-title"></span>
                 <span id="reveal-front-sub" class="occult-sub"></span>
               </div>
             </div>
 
-            <!-- Back / Revealed Twist Face -->
+            <!-- Revealed Twist Face -->
             <div class="reveal-face reveal-face--back">
-              <div class="card-notches" aria-hidden="true"></div>
-
-              <div class="reveal-header">
-                <div class="reveal-title-bar">
-                  <span id="reveal-card-title" class="reveal-origin-title"></span>
-                  <span id="reveal-card-cost" class="cost-stamp"></span>
-                </div>
-                <span id="reveal-card-sub" class="reveal-origin-sub"></span>
+              <div class="insc-card-head">
+                <span id="reveal-card-title" class="card-title"></span>
+                <span id="reveal-card-cost" class="cost-stamp"></span>
               </div>
+              <span id="reveal-card-sub" class="card-subtitle"></span>
 
               <div class="wax-seal-row">
                 <div class="wax-seal" aria-hidden="true">
-                  <svg viewBox="0 0 36 36" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8">
-                    <circle cx="18" cy="18" r="14" />
-                    <polygon points="18 8 27 24 9 24" />
-                  </svg>
                   <span>INGANNO SVELATO</span>
                 </div>
               </div>
@@ -341,16 +290,16 @@
         </div>
 
         <div class="reveal-actions">
-          <button id="complete-btn" type="button" class="bell-btn bell-btn--blood">
+          <button id="complete-btn" type="button" class="brass-bell-btn brass-bell-btn--blood">
             <span>Patto Stretto · Incidi la Tacca</span>
           </button>
 
           <div class="secondary-actions">
             <button id="sacrifice-btn" type="button" class="sacrifice-btn">
-              <span aria-hidden="true">🗡️</span>
+              <span aria-hidden="true">🗡</span>
               <span id="sacrifice-label">Sacrifica e Ripesca</span>
             </button>
-            <button id="cancel-reveal-btn" type="button" class="ghost-btn">
+            <button id="cancel-reveal-btn" type="button" class="etched-link">
               Torna al tavolo
             </button>
           </div>
@@ -358,11 +307,11 @@
 
         <p class="golden-rule">
           <strong>Regola d'oro:</strong> sicurezza alla guida e buon senso vengono sempre prima del Mazziere.
-          Se un locale è chiuso o non è serata, sacrifica la carta senza rimorsi.
+          Se un posto è chiuso o non gira, sacrifica la carta senza rimorsi.
         </p>
       </section>
 
-      <!-- STEP 4: Pact Sealed & Tally Marks -->
+      <!-- STEP 4: Pact Sealed -->
       <section id="step-complete" class="stage-panel hidden" aria-labelledby="complete-heading">
         <div class="pact-plaque">
           <div class="plaque-candles" aria-hidden="true">
@@ -371,17 +320,17 @@
               <span class="candle-wax"></span>
             </span>
           </div>
-          <h2 id="complete-heading" class="pact-title">Patto Sigillato</h2>
+          <h2 id="complete-heading" class="pact-title">Patto Inciso</h2>
           <p id="complete-card-name" class="pact-card-name"></p>
 
           <div class="tally-box">
-            <span class="tally-label">Intagli sul Legno · Serate Vissute</span>
+            <span class="tally-label">Serate Vissute</span>
             <div id="complete-tally-marks" class="tally-marks" aria-hidden="true"></div>
             <strong id="complete-streak-number" class="tally-number">1</strong>
           </div>
 
           <div id="jolly-unlock-banner" class="jolly-banner hidden">
-            <span class="jolly-badge">CARTA SEGRETA SBLOCCATA</span>
+            <span class="jolly-badge">CARTA JOLLY SBLOCCATA</span>
             <h3 id="jolly-unlock-title" class="jolly-title"></h3>
             <p id="jolly-unlock-rule" class="jolly-rule"></p>
           </div>
@@ -390,7 +339,7 @@
         </div>
 
         <div class="table-actions">
-          <button id="new-night-btn" type="button" class="bell-btn">
+          <button id="new-night-btn" type="button" class="brass-bell-btn">
             <span>Torna al Tavolo</span>
           </button>
         </div>
@@ -413,9 +362,9 @@
           <div id="ledger-tally" class="tally-marks tally-marks--dark" aria-hidden="true"></div>
         </div>
         <div class="ledger-stat-card">
-          <span class="stat-label">Prossima Carta Jolly</span>
+          <span class="stat-label">Prossima Jolly</span>
           <strong id="ledger-next-jolly" class="stat-value">tra 5</strong>
-          <span class="stat-hint">Le tacche non si cancellano mai</span>
+          <span class="stat-hint">Non si azzera mai</span>
         </div>
       </div>
 
@@ -431,13 +380,13 @@
 
       <div class="ledger-footer">
         <button id="reset-progress-btn" type="button" class="danger-link">
-          Azzera tacche (solo se vuoi ricominciare)
+          Azzera tacche
         </button>
       </div>
     </div>
   </div>
 
-  <script src="./cards.js"></script>
-  <script src="./app.js"></script>
+  <script src="./cards.js?v=4"></script>
+  <script src="./app.js?v=4"></script>
 </body>
 </html>
