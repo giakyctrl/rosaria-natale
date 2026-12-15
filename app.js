@@ -50,7 +50,22 @@
     "Fuori fa freddo. Qui almeno c'è fuoco."
   ];
 
-  // --- Interactive Dealer Slam & Poke ---
+  // --- Interactive Dealer Eye-Tracking, Red-Eye Glare & Table Slam ---
+  function trackDealerEyes(clientX, clientY) {
+    if (!dom.dealerPortrait) return;
+    const rect = dom.dealerPortrait.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height * 0.44;
+    const dx = clientX - cx;
+    const dy = clientY - cy;
+    const angle = Math.atan2(dy, dx);
+    const dist = Math.min(2.6, Math.hypot(dx, dy) / 60);
+    const x = Math.cos(angle) * dist;
+    const y = Math.sin(angle) * dist;
+    dom.dealerPortrait.style.setProperty("--eye-x", `${x.toFixed(2)}px`);
+    dom.dealerPortrait.style.setProperty("--eye-y", `${y.toFixed(2)}px`);
+  }
+
   function triggerDealerSlam() {
     if (!dom.dealerPortrait) return;
     dom.dealerPortrait.classList.remove("is-slamming");
@@ -528,6 +543,12 @@
   }
 
   // --- Screen Navigation ---
+  function setTableauSnuffed(snuffed) {
+    const tableau = document.querySelector(".cabin-tableau");
+    if (tableau) {
+      tableau.classList.toggle("is-snuffed", snuffed);
+    }
+  }
   function showStep(stepElement) {
     const panels = [dom.stepQuestions, dom.stepDraw, dom.stepReveal, dom.stepComplete];
     panels.forEach((panel) => {
@@ -674,6 +695,12 @@
         </div>
       `;
 
+      btn.addEventListener("pointerenter", () => setDealerMood("choosing"));
+      btn.addEventListener("pointerleave", () => {
+        if (!dom.stepDraw.classList.contains("hidden")) {
+          setDealerMood("choosing");
+        }
+      });
       btn.addEventListener("click", () => handleSelectCard(card, btn));
       slot.appendChild(btn);
       dom.cardsBoard.appendChild(slot);
@@ -708,7 +735,8 @@
     state.drawnCards = cards;
     state.usedFallback = usedFallback;
 
-    setDealerMood("neutral");
+    setDealerMood("choosing");
+    setTableauSnuffed(false);
     triggerDealerSlam();
     renderDrawnCards();
     showStep(dom.stepDraw);
@@ -811,6 +839,8 @@
 
     state.sacrificeUsed = true;
     setDealerMood("sacrifice");
+    setTableauSnuffed(true);
+    triggerDealerSlam();
 
     const exclude = state.drawnCards.map((c) => c.id);
     const { cards } = scoreAndDraw(1, exclude);
@@ -879,6 +909,7 @@
 
   function resetToQuestions() {
     setDealerMood("neutral");
+    setTableauSnuffed(false);
     state.selectedCard = null;
     showStep(dom.stepQuestions);
     typeDealerLine(DEALER_LINES.welcome);
@@ -975,6 +1006,13 @@
       handleDealerPoke();
     }
   });
+
+  window.addEventListener("pointermove", (e) => {
+    trackDealerEyes(e.clientX, e.clientY);
+  }, { passive: true });
+  window.addEventListener("pointerdown", (e) => {
+    trackDealerEyes(e.clientX, e.clientY);
+  }, { passive: true });
 
   dom.sfxToggle.addEventListener("click", () => {
     progress.sfxEnabled = !progress.sfxEnabled;

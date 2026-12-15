@@ -130,9 +130,9 @@ body {
   gap: 8px;
 }
 
-.brand-eye {
-  color: var(--brass-bright);
-  filter: drop-shadow(0 0 6px rgba(217, 146, 59, 0.45));
+.brand-crest {
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 8px rgba(201, 146, 59, 0.25));
 }
 
 .brand-text {
@@ -234,7 +234,7 @@ body {
   100% { transform: scale(0.95, 1.07) rotate(-1deg); opacity: 0.86; }
 }
 
-/* Leshy Cabin Stage */
+/* Unified Cabin Tableau: Mirrored Candles + Articulated Dealer & Hands */
 .dealer-stage {
   display: flex;
   flex-direction: column;
@@ -243,175 +243,236 @@ body {
   z-index: 2;
 }
 
-.dealer-cabin {
+.cabin-tableau {
   position: relative;
   width: 100%;
-  max-width: 500px;
-  height: 136px;
+  max-width: 580px;
+  height: 164px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.dealer-cabin {
+  position: relative;
+  width: 390px;
+  max-width: 78vw;
+  height: 164px;
   display: flex;
   justify-content: center;
   align-items: flex-end;
-  overflow: visible;
   cursor: pointer;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
 
-.dealer-frame {
-  position: relative;
-  width: 260px;
-  height: 132px;
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  mix-blend-mode: lighten;
-  -webkit-mask-image: radial-gradient(ellipse 62% 76% at 50% 48%, #000 38%, transparent 88%);
-  mask-image: radial-gradient(ellipse 62% 76% at 50% 48%, #000 38%, transparent 88%);
-}
-
-.dealer-sprite {
-  position: relative;
-  width: 260px;
-  height: 146px;
-  margin-top: -6px;
-  transform-origin: center 45%;
-  animation: dealerBreathe 6.5s ease-in-out infinite;
-  transition: transform 0.22s ease;
-}
-
-.dealer-cabin:active .dealer-sprite,
-.dealer-cabin[data-mood="glare"] .dealer-sprite {
-  transform: scale(1.06) translateY(4px);
-}
-
-.dealer-cabin.is-slamming .dealer-sprite {
-  animation: dealerLeanSlam 0.42s cubic-bezier(0.2, 0.9, 0.3, 1);
-}
-
-.dealer-img {
+.dealer-scene-svg {
   width: 100%;
   height: 100%;
   display: block;
-  object-fit: cover;
-  filter: contrast(1.12) brightness(1.02);
-  transition: filter 0.35s ease;
+  overflow: visible;
+  filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.92));
 }
 
-.dealer-hands-img {
-  position: absolute;
-  left: 50%;
-  bottom: -14px;
-  transform: translateX(-50%);
-  width: 340px;
-  max-width: 92vw;
-  height: auto;
-  pointer-events: none;
-  mix-blend-mode: lighten;
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 84%, transparent 100%);
-  mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 84%, transparent 100%);
-  opacity: 0.9;
-  animation: handsIdle 4.8s ease-in-out infinite;
-  transition: transform 0.25s ease, filter 0.25s ease;
-  z-index: 3;
+.dealer-body-group {
+  transform-origin: 210px 170px;
+  animation: dealerBreathe 6s ease-in-out infinite;
+  transition: transform 0.26s ease;
 }
 
-.dealer-cabin.is-slamming .dealer-hands-img {
-  animation: handsSlam 0.36s cubic-bezier(0.2, 0.9, 0.3, 1);
+.dealer-head-group {
+  transform-origin: 210px 92px;
+  transition: transform 0.26s ease;
 }
 
-.dealer-cabin[data-mood="twist"] .dealer-hands-img {
-  transform: translateX(-50%) translateY(4px) scale(1.03);
+/* Integrated Interactive Eye Sockets */
+.eye-halo-crimson {
+  opacity: 0;
+  transition: opacity 0.28s ease;
 }
 
-.dealer-cabin[data-mood="sacrifice"] .dealer-hands-img {
-  filter: sepia(0.4) hue-rotate(-22deg) saturate(1.6);
+.eye-halo-amber {
+  opacity: 0.95;
+  transition: opacity 0.28s ease;
 }
 
-@keyframes handsIdle {
-  0%, 100% { transform: translateX(-50%) translateY(0); }
-  50% { transform: translateX(-50%) translateY(-2.5px); }
+.eye-iris,
+.eye-pupil-dot {
+  transform: translate(var(--eye-x, 0px), var(--eye-y, 0px));
+  transition: transform 0.14s ease-out, fill 0.25s ease;
+}
+
+.eye-lid {
+  transform-box: fill-box;
+  transform-origin: top center;
+  transform: scaleY(0);
+  animation: svgEyeBlink 5.6s infinite;
+  transition: transform 0.18s ease;
+}
+
+.brow-left,
+.brow-right {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.25s ease, stroke 0.25s ease;
+}
+
+@keyframes svgEyeBlink {
+  0%, 46%, 50%, 92%, 95%, 100% { transform: scaleY(0); }
+  48%, 93.5% { transform: scaleY(1); }
+}
+
+/* Choosing / Twist / Sacrifice / Glare => Piercing Blood-Red Eyes & Furrowed Brows */
+.dealer-cabin[data-mood="choosing"] .eye-halo-amber,
+.dealer-cabin[data-mood="twist"] .eye-halo-amber,
+.dealer-cabin[data-mood="sacrifice"] .eye-halo-amber,
+.dealer-cabin[data-mood="glare"] .eye-halo-amber {
+  opacity: 0.1;
+}
+
+.dealer-cabin[data-mood="choosing"] .eye-halo-crimson,
+.dealer-cabin[data-mood="twist"] .eye-halo-crimson,
+.dealer-cabin[data-mood="sacrifice"] .eye-halo-crimson,
+.dealer-cabin[data-mood="glare"] .eye-halo-crimson {
+  opacity: 1;
+}
+
+.dealer-cabin[data-mood="choosing"] .eye-iris,
+.dealer-cabin[data-mood="twist"] .eye-iris,
+.dealer-cabin[data-mood="sacrifice"] .eye-iris,
+.dealer-cabin[data-mood="glare"] .eye-iris {
+  fill: #ff382e;
+}
+
+.dealer-cabin[data-mood="choosing"] .brow-left,
+.dealer-cabin[data-mood="twist"] .brow-left,
+.dealer-cabin[data-mood="sacrifice"] .brow-left,
+.dealer-cabin[data-mood="glare"] .brow-left {
+  transform: rotate(12deg) translateY(2px);
+  stroke: #b92b27;
+}
+
+.dealer-cabin[data-mood="choosing"] .brow-right,
+.dealer-cabin[data-mood="twist"] .brow-right,
+.dealer-cabin[data-mood="sacrifice"] .brow-right,
+.dealer-cabin[data-mood="glare"] .brow-right {
+  transform: rotate(-12deg) translateY(2px);
+  stroke: #b92b27;
+}
+
+.dealer-cabin[data-mood="glare"] .dealer-head-group,
+.dealer-cabin[data-mood="choosing"] .dealer-head-group {
+  transform: scale(1.03) translateY(2px);
+}
+
+/* Articulated Hands & Idle Finger Drumming */
+.dealer-hand-group {
+  transform-origin: center bottom;
+  transition: transform 0.28s ease;
+}
+
+.finger {
+  transform-box: fill-box;
+  transform-origin: top center;
+}
+
+.hand-left .f1 { animation: fingerDrum 4.2s infinite 0.1s; }
+.hand-left .f2 { animation: fingerDrum 4.2s infinite 0.35s; }
+.hand-left .f3 { animation: fingerDrum 4.2s infinite 0.6s; }
+.hand-left .f4 { animation: fingerDrum 4.2s infinite 0.85s; }
+.hand-right .f1 { animation: fingerDrum 4.2s infinite 1.7s; }
+.hand-right .f2 { animation: fingerDrum 4.2s infinite 1.95s; }
+.hand-right .f3 { animation: fingerDrum 4.2s infinite 2.2s; }
+.hand-right .f4 { animation: fingerDrum 4.2s infinite 2.45s; }
+
+@keyframes fingerDrum {
+  0%, 72%, 100% { transform: translateY(0) scaleY(1); }
+  80% { transform: translateY(-2.5px) scaleY(0.95); }
+  88% { transform: translateY(1.5px) scaleY(1.03); }
+}
+
+.dealer-cabin[data-mood="choosing"] .hand-left {
+  transform: translate(6px, 5px) scale(1.03);
+}
+
+.dealer-cabin[data-mood="choosing"] .hand-right {
+  transform: translate(-6px, 5px) scale(1.03);
+}
+
+.dealer-cabin.is-slamming .dealer-body-group {
+  animation: dealerLeanSlam 0.42s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+.dealer-cabin.is-slamming .dealer-hand-group {
+  animation: handsSlam 0.38s cubic-bezier(0.2, 0.9, 0.3, 1);
 }
 
 @keyframes handsSlam {
-  0% { transform: translateX(-50%) translateY(-8px) scale(1.02); }
-  40% { transform: translateX(-50%) translateY(7px) scale(1.06); }
-  100% { transform: translateX(-50%) translateY(0) scale(1); }
+  0% { transform: translateY(-8px) scale(1); }
+  38% { transform: translateY(7px) scale(1.06); }
+  100% { transform: translateY(0) scale(1); }
 }
 
 @keyframes dealerLeanSlam {
   0% { transform: scale(1); }
-  35% { transform: scale(1.08) translateY(6px); }
-  100% { transform: scale(1.04) translateY(2px); }
-}
-
-.dealer-aura {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(circle at 50% 42%, rgba(244, 204, 118, 0.08), transparent 52%);
-  transition: background 0.35s ease;
-}
-
-.dealer-cabin[data-mood="twist"] .dealer-img {
-  filter: contrast(1.18) brightness(1.08) saturate(1.2);
-}
-
-.dealer-cabin[data-mood="twist"] .dealer-aura {
-  background: radial-gradient(circle at 50% 40%, rgba(255, 206, 98, 0.25), transparent 55%);
-}
-
-.dealer-cabin[data-mood="sacrifice"] .dealer-img {
-  filter: contrast(1.2) sepia(0.45) hue-rotate(-24deg) saturate(1.7) brightness(0.95);
-}
-
-.dealer-cabin[data-mood="sacrifice"] .dealer-aura {
-  background: radial-gradient(circle at 50% 40%, rgba(196, 36, 36, 0.3), transparent 56%);
+  38% { transform: scale(1.06) translateY(5px); }
+  100% { transform: scale(1) translateY(0); }
 }
 
 @keyframes dealerBreathe {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.022); }
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(1.5px) scale(1.012); }
 }
 
-.cabin-candle-prop {
+/* Twin Symmetrical Mirrored Candles */
+.candle-prop {
   position: absolute;
-  left: -4px;
-  bottom: -2px;
-  width: 78px;
-  height: 78px;
+  bottom: 2px;
+  width: 66px;
+  height: 76px;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
   pointer-events: none;
+  z-index: 3;
 }
 
-.prop-candle-img {
-  width: 78px;
-  height: 78px;
-  object-fit: contain;
+.candle-prop--left {
+  left: 4px;
+}
+
+.candle-prop--right {
+  right: 4px;
+}
+
+.prop-candle-svg {
+  width: 66px;
+  height: 75px;
   display: block;
-  mix-blend-mode: lighten;
-  -webkit-mask-image: radial-gradient(circle at 50% 56%, #000 44%, transparent 74%);
-  mask-image: radial-gradient(circle at 50% 56%, #000 44%, transparent 74%);
-  filter: contrast(1.08) brightness(0.95);
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.9));
+}
+
+.prop-candle-svg--mirrored {
+  transform: scaleX(-1);
 }
 
 .prop-glow {
   position: absolute;
-  top: -2px;
+  top: -14px;
   left: 50%;
   transform: translateX(-50%);
-  width: 56px;
-  height: 56px;
+  width: 58px;
+  height: 58px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(245, 168, 48, 0.5) 0%, rgba(217, 108, 28, 0.16) 45%, transparent 72%);
-  animation: flicker 2.1s infinite alternate;
+  background: radial-gradient(circle, rgba(245, 168, 48, 0.52) 0%, rgba(217, 108, 28, 0.16) 45%, transparent 72%);
+  animation: candleFlameFlicker 2s infinite alternate;
   z-index: 2;
+  transition: opacity 0.3s ease;
 }
 
 .prop-flame {
   position: absolute;
-  top: 10px;
+  top: 2px;
   left: 50%;
   transform: translateX(-50%);
   width: 9px;
@@ -421,6 +482,35 @@ body {
   box-shadow: 0 0 14px rgba(246, 179, 63, 0.95), 0 0 26px rgba(228, 99, 38, 0.5);
   animation: candleFlameFlicker 1.6s infinite alternate ease-in-out;
   z-index: 3;
+  transition: opacity 0.25s ease;
+}
+
+.prop-smoke {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 8px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(200, 190, 175, 0.45), transparent 72%);
+  opacity: 0;
+  transform: translateX(-50%);
+  z-index: 3;
+}
+
+/* Snuff left candle during sacrifice! */
+.cabin-tableau.is-snuffed .candle-prop--left .prop-flame,
+.cabin-tableau.is-snuffed .candle-prop--left .prop-glow {
+  opacity: 0;
+}
+
+.cabin-tableau.is-snuffed .candle-prop--left .prop-smoke {
+  animation: candleSmokeRise 1.6s ease-out infinite;
+}
+
+@keyframes candleSmokeRise {
+  0% { opacity: 0.65; transform: translateX(-50%) translateY(6px) scale(0.8); }
+  100% { opacity: 0; transform: translateX(-42%) translateY(-24px) scale(1.9); }
 }
 
 @keyframes candleFlameFlicker {
@@ -433,7 +523,7 @@ body {
 .dealer-dialogue {
   width: 100%;
   max-width: 720px;
-  margin-top: -8px;
+  margin-top: 2px;
   position: relative;
   z-index: 3;
   padding: 6px 14px;
@@ -1416,31 +1506,38 @@ body {
     top: 96px;
   }
 
+  .cabin-tableau {
+    height: 124px;
+  }
+
   .dealer-cabin {
-    height: 110px;
+    width: 270px;
+    height: 124px;
   }
 
-  .dealer-frame {
-    width: 210px;
-    height: 106px;
+  .candle-prop {
+    width: 50px;
+    height: 58px;
+    bottom: 0;
   }
 
-  .dealer-sprite {
-    width: 210px;
-    height: 118px;
-    margin-top: -4px;
+  .prop-candle-svg {
+    width: 50px;
+    height: 58px;
   }
 
-  .dealer-hands-img {
-    width: 268px;
-    bottom: -10px;
+  .candle-prop--left {
+    left: -2px;
   }
 
-  .cabin-candle-prop {
-    left: -10px;
-    bottom: -4px;
-    transform: scale(0.72);
-    transform-origin: bottom left;
+  .candle-prop--right {
+    right: -2px;
+  }
+
+  .prop-flame {
+    top: -1px;
+    width: 7px;
+    height: 12px;
   }
 
   .dealer-dialogue {

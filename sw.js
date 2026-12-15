@@ -1,14 +1,11 @@
-const CACHE_NAME = "il-tavolo-v6";
+const CACHE_NAME = "il-tavolo-v7";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",
-  "./style.css?v=6",
-  "./app.js?v=6",
-  "./cards.js?v=6",
+  "./style.css?v=7",
+  "./app.js?v=7",
+  "./cards.js?v=7",
   "./manifest.webmanifest",
-  "./assets/dealer.jpg",
-  "./assets/dealer-hands.jpg",
-  "./assets/candle.jpg",
   "./assets/table-wood.jpg",
   "./assets/parchment.jpg",
   "./assets/icon-192.png",

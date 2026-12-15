@@ -18,15 +18,15 @@
     href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Special+Elite&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./style.css?v=6" />
+  <link rel="stylesheet" href="./style.css?v=7" />
 </head>
 <body>
-  <!-- Inline SVG filter for organic hand-cut Inscryption edges -->
+  <!-- Inline SVG filter for organic hand-cut Inscryption woodcut edges -->
   <svg class="sr-only" aria-hidden="true" width="0" height="0">
     <defs>
       <filter id="insc-rough" x="-5%" y="-5%" width="110%" height="110%">
         <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise" />
-        <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.4" xChannelSelector="R" yChannelSelector="G" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2" xChannelSelector="R" yChannelSelector="G" />
       </filter>
     </defs>
   </svg>
@@ -37,16 +37,21 @@
   <div class="cabin-vignette" aria-hidden="true"></div>
 
   <div class="app-shell">
-    <!-- Minimal Carved Timber Top Bar -->
+    <!-- Etched Timber Top Bar with Bespoke Inscryption Crest -->
     <header class="hud-bar">
       <div class="brand-mark">
-        <svg class="brand-eye" viewBox="0 0 28 24" width="22" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <polygon points="14,2 26,21 2,21" />
-          <circle cx="14" cy="14" r="3" fill="currentColor" />
+        <svg class="brand-crest" viewBox="0 0 44 40" width="38" height="34" aria-hidden="true">
+          <!-- Stag antlers & pine-twig crest -->
+          <path fill="none" stroke="#c9923b" stroke-width="1.8" stroke-linecap="round" d="M12 16C7 11 5 6 7 2M9 11l-5-1M11 8l2-5M32 16c5-5 7-10 5-14M35 11l5-1M33 8l-2-5" />
+          <!-- Notched blood-seal card emblem -->
+          <polygon fill="#1a0f08" stroke="#c9923b" stroke-width="1.6" points="22,6 33,14 31,31 22,37 13,31 11,14" />
+          <polygon fill="#8c1717" points="22,11 28,25 16,25" />
+          <circle fill="#f4cc76" cx="22" cy="21" r="2.6" />
+          <circle fill="#120904" cx="22" cy="21" r="1.1" />
         </svg>
         <div class="brand-text">
           <span class="brand-title">IL TAVOLO</span>
-          <span class="brand-sub">Per Rosaria</span>
+          <span class="brand-sub">Natale · Per Rosaria</span>
         </div>
       </div>
 
@@ -63,9 +68,7 @@
             <svg class="candle-svg" viewBox="0 0 24 28" width="15" height="18" aria-hidden="true">
               <path fill="#1a1108" stroke="#6c5132" stroke-width="1" d="M12 2v4" />
               <path fill="#d8c39b" d="M7 7c1.5-1.2 3.2.8 5 0s3.4-1.3 5 0v14H7V7Z" />
-              <path fill="#bfa474" d="M9 8v6c0 1.2 1.8 1.2 1.8 0V9.5c.8.8 1.6.2 2.2-.2V12c0 1 1.4 1 1.4 0V8.2L17 8v13H7V8.5c.7.4 1.3.2 2-.5Z" />
               <path fill="#8e6526" d="M3 21h18l-2 4H5l-2-4Z" />
-              <path fill="none" stroke="#c9923b" stroke-width="1.3" d="M19 21.5c2 0 3 .8 3 2s-1 1.8-2.6 1.8" />
             </svg>
           </span>
           <span class="hud-label">Intagli</span>
@@ -93,44 +96,158 @@
       </div>
     </header>
 
-    <!-- Leshy / Mazziere Cabin Presence (Interactive & Eye-Tracking) -->
+    <!-- Unified Animated Inscryption Cabin Scene: Mirrored Twin Candles + Articulated Dealer & Hands -->
     <section class="dealer-stage" aria-live="polite">
-      <div
-        id="dealer-portrait"
-        class="dealer-cabin"
-        data-mood="neutral"
-        role="button"
-        tabindex="0"
-        aria-label="Il Mazziere — tocca per provocarlo"
-        title="Il Mazziere ti osserva"
-      >
-        <div class="cabin-candle-prop" aria-hidden="true">
+      <div class="cabin-tableau">
+        <!-- Left Mirrored Candle -->
+        <div class="candle-prop candle-prop--left" id="candle-left" aria-hidden="true">
           <div class="prop-glow"></div>
+          <div class="prop-smoke"></div>
           <div class="prop-flame"></div>
-          <img src="./assets/candle.jpg" alt="" class="prop-candle-img" loading="eager" decoding="async" />
+          <svg class="prop-candle-svg" viewBox="0 0 72 82">
+            <!-- Tarnished Brass Saucer & Handle -->
+            <path fill="#3a2711" stroke="#c9923b" stroke-width="1.2" d="M60 60c7 0 10 3 9 7-1 4-5 5-11 4" />
+            <path fill="#5c3e1a" stroke="#180e06" stroke-width="1.5" d="M8 62c0 8 12 14 28 14s28-6 28-14l-5-5H13l-5 5Z" />
+            <ellipse fill="#8d652a" stroke="#180e06" stroke-width="1.2" cx="36" cy="60" rx="25" ry="7" />
+            <!-- Wax Pool -->
+            <path fill="#c7ad7c" stroke="#180e06" stroke-width="1" d="M18 61c4-4 10-3 18-3s15-1 18 3c-2 4-9 6-18 6s-16-2-18-6Z" />
+            <!-- Melted Candle Body with Drips -->
+            <path fill="#e3cea4" stroke="#180e06" stroke-width="1.5" d="M24 22c2-3 6-1 12-2s10-2 12 1v39c-4 2-20 2-24 0V22Z" />
+            <path fill="#b89b68" d="M24 25c2 2 4 1 5 4v14c0 2 3 2 3 0V27c2 1 3 0 4 2v8c0 2 2.5 2 2.5 0V25c2 1 4 0 5-1v36H24V25Z" />
+            <!-- Woodcut Crosshatch Shading -->
+            <path stroke="#5b4122" stroke-width="0.9" opacity="0.6" d="M41 26l5 2M42 32l4 2M42 38l4 2M42 44l4 2M42 50l4 2" />
+            <!-- Charred Wick -->
+            <path stroke="#120904" stroke-width="2.4" stroke-linecap="round" d="M36 21c0-3 1-5 2-7" />
+          </svg>
         </div>
 
-        <div class="dealer-frame">
-          <div class="dealer-sprite">
-            <img
-              src="./assets/dealer.jpg"
-              alt=""
-              class="dealer-img"
-              loading="eager"
-              decoding="async"
-            />
-          </div>
-          <div class="dealer-aura" aria-hidden="true"></div>
+        <!-- Articulated Interactive Dealer (Unified Woodcut Portrait + Sleeved Hands on Table Edge) -->
+        <div
+          id="dealer-portrait"
+          class="dealer-cabin"
+          data-mood="neutral"
+          role="button"
+          tabindex="0"
+          aria-label="Il Mazziere — tocca per provocarlo"
+          title="Il Mazziere ti osserva"
+        >
+          <svg class="dealer-scene-svg" viewBox="0 0 420 176" aria-hidden="true">
+            <defs>
+              <radialGradient id="cabinShadow" cx="50%" cy="48%" r="54%">
+                <stop offset="0%" stop-color="#2b190d" stop-opacity="0.7" />
+                <stop offset="70%" stop-color="#0a0604" stop-opacity="0.95" />
+                <stop offset="100%" stop-color="#060403" stop-opacity="0" />
+              </radialGradient>
+              <radialGradient id="eyeAmber" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#fff9db" />
+                <stop offset="45%" stop-color="#f2aa36" />
+                <stop offset="100%" stop-color="rgba(242,170,54,0)" />
+              </radialGradient>
+              <radialGradient id="eyeCrimson" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#ffd9d6" />
+                <stop offset="42%" stop-color="#e32b24" />
+                <stop offset="100%" stop-color="rgba(227,43,36,0)" />
+              </radialGradient>
+            </defs>
+
+            <!-- Deep cabin aura behind Leshy -->
+            <ellipse cx="210" cy="86" rx="165" ry="82" fill="url(#cabinShadow)" />
+
+            <!-- Articulated Head & Cloaked Torso Group -->
+            <g class="dealer-body-group">
+              <!-- Mantle & Mossy Shoulders -->
+              <path fill="#140b06" stroke="#3d2616" stroke-width="1.6" d="M108 176c8-46 28-88 102-90 74 2 94 44 102 90Z" />
+              <path fill="#1d110a" stroke="#4f321c" stroke-width="1.3" d="M132 176c8-36 22-66 78-68 56 2 70 32 78 68Z" />
+              <!-- Bark Collar Folds -->
+              <path fill="none" stroke="#5b3b22" stroke-width="1.4" opacity="0.8" d="M148 134c18-10 38-12 62-4M272 134c-18-10-38-12-62-4M164 152c26-6 66-6 92 0" />
+
+              <!-- Head / Hooded Cowl -->
+              <g class="dealer-head-group">
+                <!-- Pine Twigs & Forest Crown -->
+                <path fill="none" stroke="#4f351e" stroke-width="2.4" stroke-linecap="round" d="M168 38c-14-10-22-20-26-30M155 24l-14-2M162 18l-4-11M252 38c14-10 22-20 26-30M265 24l14-2M258 18l4-11M184 26c-4-10-2-18 4-23M236 26c4-10 2-18-4-23" />
+                <path fill="none" stroke="#6f4d2c" stroke-width="1.4" stroke-linecap="round" d="M174 34c22-8 50-8 72 0M168 42c24-7 60-7 84 0" />
+
+                <!-- Outer Bark Hood -->
+                <path fill="#1f1209" stroke="#5c3b22" stroke-width="1.8" d="M158 108c-4-34 8-72 52-76 44 4 56 42 52 76-10 14-28 24-52 24s-42-10-52-24Z" />
+                <!-- Pitch-Black Face Cavity -->
+                <path fill="#050302" stroke="#362213" stroke-width="1.3" d="M174 96c-2-24 10-46 36-48 26 2 38 24 36 48-7 16-20 26-36 26s-29-10-36-26Z" />
+                <!-- Woodcut Nose & Cheek Etchings -->
+                <path fill="none" stroke="#472d19" stroke-width="1.2" d="M180 68c8-4 16-3 22 2M240 68c-8-4-16-3-22 2M207 82l3 14 3-14" />
+
+                <!-- True Integrated Interactive Eye Sockets -->
+                <g class="dealer-eye-pair">
+                  <!-- Left Eye -->
+                  <g class="eye-unit left" transform="translate(193 74)">
+                    <circle class="eye-halo-amber" r="14" fill="url(#eyeAmber)" />
+                    <circle class="eye-halo-crimson" r="16" fill="url(#eyeCrimson)" />
+                    <ellipse class="eye-sclera" rx="6.5" ry="4.6" fill="#2c1708" />
+                    <circle class="eye-iris" r="3.4" fill="#ffe799" />
+                    <circle class="eye-pupil-dot" r="1.4" fill="#0d0602" />
+                    <rect class="eye-lid" x="-8" y="-6" width="16" height="12" fill="#050302" />
+                  </g>
+                  <!-- Right Eye -->
+                  <g class="eye-unit right" transform="translate(227 74)">
+                    <circle class="eye-halo-amber" r="14" fill="url(#eyeAmber)" />
+                    <circle class="eye-halo-crimson" r="16" fill="url(#eyeCrimson)" />
+                    <ellipse class="eye-sclera" rx="6.5" ry="4.6" fill="#2c1708" />
+                    <circle class="eye-iris" r="3.4" fill="#ffe799" />
+                    <circle class="eye-pupil-dot" r="1.4" fill="#0d0602" />
+                    <rect class="eye-lid" x="-8" y="-6" width="16" height="12" fill="#050302" />
+                  </g>
+                  <!-- Expressive Furrowed Brow Ridges -->
+                  <path class="brow-left" fill="none" stroke="#7c522d" stroke-width="2.2" stroke-linecap="round" d="M183 65l17 4" />
+                  <path class="brow-right" fill="none" stroke="#7c522d" stroke-width="2.2" stroke-linecap="round" d="M237 65l-17 4" />
+                </g>
+              </g>
+            </g>
+
+            <!-- Articulated Sleeved Left Hand Resting on Table Edge -->
+            <g class="dealer-hand-group hand-left">
+              <!-- Forearm Sleeve emerging organically from mantle -->
+              <path fill="#170e08" stroke="#472d19" stroke-width="1.5" d="M62 174c12-26 32-44 62-48l10 20c-16 8-28 20-32 30Z" />
+              <!-- Mossy Cuff -->
+              <path fill="#2c2214" stroke="#634526" stroke-width="1.3" d="M114 123l18 22-8 6-18-22Z" />
+              <!-- Hand Palm & Knuckles -->
+              <path fill="#4a301c" stroke="#140b05" stroke-width="1.5" d="M126 130c12 2 22 9 25 18l-22 10c-8-4-12-12-10-20Z" />
+              <!-- Woodcut Hand Lines -->
+              <path fill="none" stroke="#855a34" stroke-width="1.1" d="M129 136c6 2 11 5 14 10M124 142c5 2 9 5 11 9" />
+              <!-- 5 Articulated Fingers resting on table -->
+              <path class="finger f1" fill="#543720" stroke="#140b05" stroke-width="1.4" d="M148 142c7 2 14 7 18 13l-5 4c-5-4-10-8-16-11Z" />
+              <path class="finger f2" fill="#5c3d24" stroke="#140b05" stroke-width="1.4" d="M142 148c6 6 9 14 10 22l-6 1c-2-7-5-14-10-19Z" />
+              <path class="finger f3" fill="#583a22" stroke="#140b05" stroke-width="1.4" d="M132 152c4 7 6 15 6 22l-6 0c-1-7-3-13-6-19Z" />
+              <path class="finger f4" fill="#4f331d" stroke="#140b05" stroke-width="1.4" d="M122 153c2 6 3 13 3 20l-5-1c-1-6-2-12-4-17Z" />
+            </g>
+
+            <!-- Articulated Sleeved Right Hand Resting on Table Edge -->
+            <g class="dealer-hand-group hand-right">
+              <path fill="#170e08" stroke="#472d19" stroke-width="1.5" d="M358 174c-12-26-32-44-62-48l-10 20c16 8 28 20 32 30Z" />
+              <path fill="#2c2214" stroke="#634526" stroke-width="1.3" d="M306 123l-18 22 8 6 18-22Z" />
+              <path fill="#4a301c" stroke="#140b05" stroke-width="1.5" d="M294 130c-12 2-22 9-25 18l22 10c8-4 12-12 10-20Z" />
+              <path fill="none" stroke="#855a34" stroke-width="1.1" d="M291 136c-6 2-11 5-14 10M296 142c-5 2-9 5-11 9" />
+              <path class="finger f1" fill="#543720" stroke="#140b05" stroke-width="1.4" d="M272 142c-7 2-14 7-18 13l5 4c5-4 10-8 16-11Z" />
+              <path class="finger f2" fill="#5c3d24" stroke="#140b05" stroke-width="1.4" d="M278 148c-6 6-9 14-10 22l6 1c2-7 5-14 10-19Z" />
+              <path class="finger f3" fill="#583a22" stroke="#140b05" stroke-width="1.4" d="M288 152c-4 7-6 15-6 22l6 0c1-7 3-13 6-19Z" />
+              <path class="finger f4" fill="#4f331d" stroke="#140b05" stroke-width="1.4" d="M298 153c-2 6-3 13-3 20l5-1c1-6 2-12 4-17Z" />
+            </g>
+          </svg>
         </div>
 
-        <img
-          src="./assets/dealer-hands.jpg"
-          alt=""
-          class="dealer-hands-img"
-          loading="eager"
-          decoding="async"
-          aria-hidden="true"
-        />
+        <!-- Right Mirrored Candle (symmetrically mirrored copy of left candle!) -->
+        <div class="candle-prop candle-prop--right" id="candle-right" aria-hidden="true">
+          <div class="prop-glow"></div>
+          <div class="prop-smoke"></div>
+          <div class="prop-flame"></div>
+          <svg class="prop-candle-svg prop-candle-svg--mirrored" viewBox="0 0 72 82">
+            <path fill="#3a2711" stroke="#c9923b" stroke-width="1.2" d="M60 60c7 0 10 3 9 7-1 4-5 5-11 4" />
+            <path fill="#5c3e1a" stroke="#180e06" stroke-width="1.5" d="M8 62c0 8 12 14 28 14s28-6 28-14l-5-5H13l-5 5Z" />
+            <ellipse fill="#8d652a" stroke="#180e06" stroke-width="1.2" cx="36" cy="60" rx="25" ry="7" />
+            <path fill="#c7ad7c" stroke="#180e06" stroke-width="1" d="M18 61c4-4 10-3 18-3s15-1 18 3c-2 4-9 6-18 6s-16-2-18-6Z" />
+            <path fill="#e3cea4" stroke="#180e06" stroke-width="1.5" d="M24 22c2-3 6-1 12-2s10-2 12 1v39c-4 2-20 2-24 0V22Z" />
+            <path fill="#b89b68" d="M24 25c2 2 4 1 5 4v14c0 2 3 2 3 0V27c2 1 3 0 4 2v8c0 2 2.5 2 2.5 0V25c2 1 4 0 5-1v36H24V25Z" />
+            <path stroke="#5b4122" stroke-width="0.9" opacity="0.6" d="M41 26l5 2M42 32l4 2M42 38l4 2M42 44l4 2M42 50l4 2" />
+            <path stroke="#120904" stroke-width="2.4" stroke-linecap="round" d="M36 21c0-3 1-5 2-7" />
+          </svg>
+        </div>
       </div>
 
       <div id="dealer-box" class="dealer-dialogue" role="button" tabindex="0" title="Tocca per completare">
@@ -138,9 +255,9 @@
       </div>
     </section>
 
-    <!-- Tabletop Play Area (directly on the wood planks) -->
+    <!-- Tabletop Playfield -->
     <main class="table-playfield">
-      <!-- STEP 1: Carved Totems, Blood Drops & Torn Map Scraps -->
+      <!-- STEP 1: Parchment Choice Tokens -->
       <section id="step-questions" class="stage-panel active" aria-labelledby="questions-heading">
         <h1 id="questions-heading" class="sr-only">Scegli animo, offerta e mezzo</h1>
 
@@ -242,9 +359,7 @@
           <p id="filter-summary" class="panel-subtitle"></p>
         </div>
 
-        <div id="cards-board" class="cards-board" role="list">
-          <!-- Injected by app.js -->
-        </div>
+        <div id="cards-board" class="cards-board" role="list"></div>
 
         <div class="table-footer-actions">
           <button id="back-to-questions-btn" type="button" class="etched-link">
@@ -259,7 +374,6 @@
 
         <div class="reveal-wrapper">
           <div id="reveal-card" class="reveal-card">
-            <!-- Occult Card Back -->
             <div class="reveal-face reveal-face--front">
               <div class="occult-back">
                 <svg viewBox="0 0 120 120" width="90" height="90" class="occult-sigil" aria-hidden="true">
@@ -272,7 +386,6 @@
               </div>
             </div>
 
-            <!-- Revealed Twist Face -->
             <div class="reveal-face reveal-face--back">
               <div class="insc-card-head">
                 <span id="reveal-card-title" class="card-title"></span>
@@ -329,9 +442,7 @@
               <svg class="candle-svg" viewBox="0 0 24 28" width="18" height="22" aria-hidden="true">
                 <path fill="#1a1108" stroke="#6c5132" stroke-width="1" d="M12 2v4" />
                 <path fill="#d8c39b" d="M7 7c1.5-1.2 3.2.8 5 0s3.4-1.3 5 0v14H7V7Z" />
-                <path fill="#bfa474" d="M9 8v6c0 1.2 1.8 1.2 1.8 0V9.5c.8.8 1.6.2 2.2-.2V12c0 1 1.4 1 1.4 0V8.2L17 8v13H7V8.5c.7.4 1.3.2 2-.5Z" />
                 <path fill="#8e6526" d="M3 21h18l-2 4H5l-2-4Z" />
-                <path fill="none" stroke="#c9923b" stroke-width="1.3" d="M19 21.5c2 0 3 .8 3 2s-1 1.8-2.6 1.8" />
               </svg>
             </span>
           </div>
@@ -401,7 +512,7 @@
     </div>
   </div>
 
-  <script src="./cards.js?v=6"></script>
-  <script src="./app.js?v=6"></script>
+  <script src="./cards.js?v=7"></script>
+  <script src="./app.js?v=7"></script>
 </body>
 </html>
