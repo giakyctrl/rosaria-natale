@@ -1,13 +1,13 @@
 {
-  "name": "Il Tavolo del Mazziere · Per Rosaria",
-  "short_name": "Il Tavolo",
-  "description": "Un piccolo gioco da tavolo stile Inscryption per scegliere insieme cosa fare la sera.",
+  "name": "Spidey-Tracker · Per Rosaria",
+  "short_name": "SpideyTracker",
+  "description": "Sistema tattico Spidey-Tracker in pixel art per scegliere la prossima missione insieme.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#070504",
-  "theme_color": "#080604",
+  "background_color": "#070b16",
+  "theme_color": "#070b16",
   "icons": [
     {
       "src": "./assets/icon-192.png",

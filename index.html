@@ -3,400 +3,364 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#080604" />
+  <meta name="theme-color" content="#070b16" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Il Tavolo" />
+  <meta name="apple-mobile-web-app-title" content="SpideyTracker" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="apple-touch-icon" href="./assets/icon-192.png" />
   <link rel="icon" type="image/png" href="./assets/icon-192.png" />
-  <title>Il Tavolo di Natale · Per Rosaria</title>
+  <title>Spidey-Tracker · Per Rosaria</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Special+Elite&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./style.css?v=7" />
+  <link rel="stylesheet" href="./style.css?v=8" />
 </head>
 <body>
-  <!-- Inline SVG filter for organic hand-cut Inscryption woodcut edges -->
-  <svg class="sr-only" aria-hidden="true" width="0" height="0">
-    <defs>
-      <filter id="insc-rough" x="-5%" y="-5%" width="110%" height="110%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise" />
-        <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2" xChannelSelector="R" yChannelSelector="G" />
-      </filter>
-    </defs>
-  </svg>
-
-  <div class="cabin-backdrop" aria-hidden="true"></div>
-  <div class="table-surface" aria-hidden="true"></div>
+  <div class="tracker-grid-bg" aria-hidden="true"></div>
+  <div class="crt-scanlines" aria-hidden="true"></div>
   <canvas id="ambient-canvas" class="ambient-canvas" aria-hidden="true"></canvas>
-  <div class="cabin-vignette" aria-hidden="true"></div>
 
   <div class="app-shell">
-    <!-- Etched Timber Top Bar with Bespoke Inscryption Crest -->
+    <!-- Top Pixel Arcade HUD -->
     <header class="hud-bar">
       <div class="brand-mark">
-        <svg class="brand-crest" viewBox="0 0 44 40" width="38" height="34" aria-hidden="true">
-          <!-- Stag antlers & pine-twig crest -->
-          <path fill="none" stroke="#c9923b" stroke-width="1.8" stroke-linecap="round" d="M12 16C7 11 5 6 7 2M9 11l-5-1M11 8l2-5M32 16c5-5 7-10 5-14M35 11l5-1M33 8l-2-5" />
-          <!-- Notched blood-seal card emblem -->
-          <polygon fill="#1a0f08" stroke="#c9923b" stroke-width="1.6" points="22,6 33,14 31,31 22,37 13,31 11,14" />
-          <polygon fill="#8c1717" points="22,11 28,25 16,25" />
-          <circle fill="#f4cc76" cx="22" cy="21" r="2.6" />
-          <circle fill="#120904" cx="22" cy="21" r="1.1" />
+        <!-- 8-bit Pixel Spider Emblem -->
+        <svg class="brand-pixel-logo" viewBox="0 0 16 16" width="34" height="34" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="2" y="1" width="12" height="14" fill="#101a36" />
+          <rect x="1" y="2" width="14" height="12" fill="#101a36" />
+          <rect x="2" y="1" width="12" height="1" fill="#ff2a3c" />
+          <rect x="2" y="14" width="12" height="1" fill="#28e0ff" />
+          <rect x="1" y="2" width="1" height="12" fill="#ff2a3c" />
+          <rect x="14" y="2" width="1" height="12" fill="#28e0ff" />
+          <!-- Spider Legs -->
+          <rect x="3" y="4" width="2" height="1" fill="#ff2a3c" />
+          <rect x="11" y="4" width="2" height="1" fill="#ff2a3c" />
+          <rect x="3" y="6" width="2" height="1" fill="#ff2a3c" />
+          <rect x="11" y="6" width="2" height="1" fill="#ff2a3c" />
+          <rect x="3" y="9" width="2" height="1" fill="#ff2a3c" />
+          <rect x="11" y="9" width="2" height="1" fill="#ff2a3c" />
+          <rect x="4" y="11" width="2" height="1" fill="#ff2a3c" />
+          <rect x="10" y="11" width="2" height="1" fill="#ff2a3c" />
+          <!-- Spider Body & Eyes -->
+          <rect x="6" y="4" width="4" height="3" fill="#ff2a3c" />
+          <rect x="6" y="5" width="1" height="1" fill="#ffffff" />
+          <rect x="9" y="5" width="1" height="1" fill="#ffffff" />
+          <rect x="5" y="7" width="6" height="4" fill="#ff2a3c" />
+          <rect x="6" y="11" width="4" height="1" fill="#ff2a3c" />
         </svg>
+
         <div class="brand-text">
-          <span class="brand-title">IL TAVOLO</span>
-          <span class="brand-sub">Natale · Per Rosaria</span>
+          <span class="brand-title">SPIDEY-TRACKER</span>
+          <span class="brand-sub">BRAND NEW DAY · ROSARIA OS</span>
         </div>
       </div>
 
       <div class="hud-actions">
         <button
           id="streak-btn"
-          class="hud-carved-btn"
+          class="pixel-hud-btn"
           type="button"
-          aria-label="Apri intagli sul tavolo e carte jolly"
-          title="Intagli sul tavolo"
+          aria-label="Apri registro missioni e carte jolly"
+          title="Missioni completate"
         >
-          <span class="candle-icon" aria-hidden="true">
-            <span class="candle-flame"></span>
-            <svg class="candle-svg" viewBox="0 0 24 28" width="15" height="18" aria-hidden="true">
-              <path fill="#1a1108" stroke="#6c5132" stroke-width="1" d="M12 2v4" />
-              <path fill="#d8c39b" d="M7 7c1.5-1.2 3.2.8 5 0s3.4-1.3 5 0v14H7V7Z" />
-              <path fill="#8e6526" d="M3 21h18l-2 4H5l-2-4Z" />
-            </svg>
-          </span>
-          <span class="hud-label">Intagli</span>
+          <span class="radar-dot" aria-hidden="true"></span>
+          <span class="hud-label">LOG</span>
           <strong id="streak-count">0</strong>
         </button>
 
         <button
           id="sfx-toggle"
-          class="hud-carved-btn hud-carved-btn--icon"
+          class="pixel-hud-btn pixel-hud-btn--icon"
           type="button"
           aria-pressed="true"
-          aria-label="Attiva o disattiva audio"
-          title="Audio del tavolo"
+          aria-label="Attiva o disattiva audio 8-bit"
+          title="Audio 8-bit"
         >
-          <svg id="sfx-icon-on" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <svg id="sfx-icon-on" viewBox="0 0 16 16" width="18" height="18" shape-rendering="crispEdges" aria-hidden="true">
+            <rect x="2" y="6" width="3" height="4" fill="currentColor" />
+            <rect x="5" y="4" width="2" height="8" fill="currentColor" />
+            <rect x="7" y="2" width="2" height="12" fill="currentColor" />
+            <rect x="11" y="5" width="1" height="6" fill="#28e0ff" />
+            <rect x="13" y="3" width="1" height="10" fill="#28e0ff" />
           </svg>
-          <svg id="sfx-icon-off" class="hidden" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-            <line x1="23" y1="9" x2="17" y2="15"></line>
-            <line x1="17" y1="9" x2="23" y2="15"></line>
+          <svg id="sfx-icon-off" class="hidden" viewBox="0 0 16 16" width="18" height="18" shape-rendering="crispEdges" aria-hidden="true">
+            <rect x="2" y="6" width="3" height="4" fill="currentColor" />
+            <rect x="5" y="4" width="2" height="8" fill="currentColor" />
+            <rect x="7" y="2" width="2" height="12" fill="currentColor" />
+            <rect x="11" y="5" width="1" height="1" fill="#ff2a3c" />
+            <rect x="14" y="5" width="1" height="1" fill="#ff2a3c" />
+            <rect x="12" y="7" width="2" height="2" fill="#ff2a3c" />
+            <rect x="11" y="10" width="1" height="1" fill="#ff2a3c" />
+            <rect x="14" y="10" width="1" height="1" fill="#ff2a3c" />
           </svg>
         </button>
       </div>
     </header>
 
-    <!-- Unified Animated Inscryption Cabin Scene: Mirrored Twin Candles + Articulated Dealer & Hands -->
-    <section class="dealer-stage" aria-live="polite">
-      <div class="cabin-tableau">
-        <!-- Left Mirrored Candle -->
-        <div class="candle-prop candle-prop--left" id="candle-left" aria-hidden="true">
-          <div class="prop-glow"></div>
-          <div class="prop-smoke"></div>
-          <div class="prop-flame"></div>
-          <svg class="prop-candle-svg" viewBox="0 0 72 82">
-            <!-- Tarnished Brass Saucer & Handle -->
-            <path fill="#3a2711" stroke="#c9923b" stroke-width="1.2" d="M60 60c7 0 10 3 9 7-1 4-5 5-11 4" />
-            <path fill="#5c3e1a" stroke="#180e06" stroke-width="1.5" d="M8 62c0 8 12 14 28 14s28-6 28-14l-5-5H13l-5 5Z" />
-            <ellipse fill="#8d652a" stroke="#180e06" stroke-width="1.2" cx="36" cy="60" rx="25" ry="7" />
-            <!-- Wax Pool -->
-            <path fill="#c7ad7c" stroke="#180e06" stroke-width="1" d="M18 61c4-4 10-3 18-3s15-1 18 3c-2 4-9 6-18 6s-16-2-18-6Z" />
-            <!-- Melted Candle Body with Drips -->
-            <path fill="#e3cea4" stroke="#180e06" stroke-width="1.5" d="M24 22c2-3 6-1 12-2s10-2 12 1v39c-4 2-20 2-24 0V22Z" />
-            <path fill="#b89b68" d="M24 25c2 2 4 1 5 4v14c0 2 3 2 3 0V27c2 1 3 0 4 2v8c0 2 2.5 2 2.5 0V25c2 1 4 0 5-1v36H24V25Z" />
-            <!-- Woodcut Crosshatch Shading -->
-            <path stroke="#5b4122" stroke-width="0.9" opacity="0.6" d="M41 26l5 2M42 32l4 2M42 38l4 2M42 44l4 2M42 50l4 2" />
-            <!-- Charred Wick -->
-            <path stroke="#120904" stroke-width="2.4" stroke-linecap="round" d="M36 21c0-3 1-5 2-7" />
-          </svg>
-        </div>
-
-        <!-- Articulated Interactive Dealer (Unified Woodcut Portrait + Sleeved Hands on Table Edge) -->
-        <div
-          id="dealer-portrait"
-          class="dealer-cabin"
-          data-mood="neutral"
-          role="button"
-          tabindex="0"
-          aria-label="Il Mazziere — tocca per provocarlo"
-          title="Il Mazziere ti osserva"
+    <!-- Interactive Pixel-Art Hero Stage: Spider-Man & Spider-Gwen + Live Radar -->
+    <section class="hero-stage" aria-live="polite">
+      <div id="hero-duo" class="hero-duo" data-mood="neutral">
+        <!-- Spider-Man Interactive 8-Bit Sprite -->
+        <button
+          id="spidey-sprite-btn"
+          class="pixel-hero hero-spidey"
+          type="button"
+          aria-label="Spider-Man — tocca per battuta"
+          title="Spider-Man"
         >
-          <svg class="dealer-scene-svg" viewBox="0 0 420 176" aria-hidden="true">
-            <defs>
-              <radialGradient id="cabinShadow" cx="50%" cy="48%" r="54%">
-                <stop offset="0%" stop-color="#2b190d" stop-opacity="0.7" />
-                <stop offset="70%" stop-color="#0a0604" stop-opacity="0.95" />
-                <stop offset="100%" stop-color="#060403" stop-opacity="0" />
-              </radialGradient>
-              <radialGradient id="eyeAmber" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#fff9db" />
-                <stop offset="45%" stop-color="#f2aa36" />
-                <stop offset="100%" stop-color="rgba(242,170,54,0)" />
-              </radialGradient>
-              <radialGradient id="eyeCrimson" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#ffd9d6" />
-                <stop offset="42%" stop-color="#e32b24" />
-                <stop offset="100%" stop-color="rgba(227,43,36,0)" />
-              </radialGradient>
-            </defs>
-
-            <!-- Deep cabin aura behind Leshy -->
-            <ellipse cx="210" cy="86" rx="165" ry="82" fill="url(#cabinShadow)" />
-
-            <!-- Articulated Head & Cloaked Torso Group -->
-            <g class="dealer-body-group">
-              <!-- Mantle & Mossy Shoulders -->
-              <path fill="#140b06" stroke="#3d2616" stroke-width="1.6" d="M108 176c8-46 28-88 102-90 74 2 94 44 102 90Z" />
-              <path fill="#1d110a" stroke="#4f321c" stroke-width="1.3" d="M132 176c8-36 22-66 78-68 56 2 70 32 78 68Z" />
-              <!-- Bark Collar Folds -->
-              <path fill="none" stroke="#5b3b22" stroke-width="1.4" opacity="0.8" d="M148 134c18-10 38-12 62-4M272 134c-18-10-38-12-62-4M164 152c26-6 66-6 92 0" />
-
-              <!-- Head / Hooded Cowl -->
-              <g class="dealer-head-group">
-                <!-- Pine Twigs & Forest Crown -->
-                <path fill="none" stroke="#4f351e" stroke-width="2.4" stroke-linecap="round" d="M168 38c-14-10-22-20-26-30M155 24l-14-2M162 18l-4-11M252 38c14-10 22-20 26-30M265 24l14-2M258 18l4-11M184 26c-4-10-2-18 4-23M236 26c4-10 2-18-4-23" />
-                <path fill="none" stroke="#6f4d2c" stroke-width="1.4" stroke-linecap="round" d="M174 34c22-8 50-8 72 0M168 42c24-7 60-7 84 0" />
-
-                <!-- Outer Bark Hood -->
-                <path fill="#1f1209" stroke="#5c3b22" stroke-width="1.8" d="M158 108c-4-34 8-72 52-76 44 4 56 42 52 76-10 14-28 24-52 24s-42-10-52-24Z" />
-                <!-- Pitch-Black Face Cavity -->
-                <path fill="#050302" stroke="#362213" stroke-width="1.3" d="M174 96c-2-24 10-46 36-48 26 2 38 24 36 48-7 16-20 26-36 26s-29-10-36-26Z" />
-                <!-- Woodcut Nose & Cheek Etchings -->
-                <path fill="none" stroke="#472d19" stroke-width="1.2" d="M180 68c8-4 16-3 22 2M240 68c-8-4-16-3-22 2M207 82l3 14 3-14" />
-
-                <!-- True Integrated Interactive Eye Sockets -->
-                <g class="dealer-eye-pair">
-                  <!-- Left Eye -->
-                  <g class="eye-unit left" transform="translate(193 74)">
-                    <circle class="eye-halo-amber" r="14" fill="url(#eyeAmber)" />
-                    <circle class="eye-halo-crimson" r="16" fill="url(#eyeCrimson)" />
-                    <ellipse class="eye-sclera" rx="6.5" ry="4.6" fill="#2c1708" />
-                    <circle class="eye-iris" r="3.4" fill="#ffe799" />
-                    <circle class="eye-pupil-dot" r="1.4" fill="#0d0602" />
-                    <rect class="eye-lid" x="-8" y="-6" width="16" height="12" fill="#050302" />
-                  </g>
-                  <!-- Right Eye -->
-                  <g class="eye-unit right" transform="translate(227 74)">
-                    <circle class="eye-halo-amber" r="14" fill="url(#eyeAmber)" />
-                    <circle class="eye-halo-crimson" r="16" fill="url(#eyeCrimson)" />
-                    <ellipse class="eye-sclera" rx="6.5" ry="4.6" fill="#2c1708" />
-                    <circle class="eye-iris" r="3.4" fill="#ffe799" />
-                    <circle class="eye-pupil-dot" r="1.4" fill="#0d0602" />
-                    <rect class="eye-lid" x="-8" y="-6" width="16" height="12" fill="#050302" />
-                  </g>
-                  <!-- Expressive Furrowed Brow Ridges -->
-                  <path class="brow-left" fill="none" stroke="#7c522d" stroke-width="2.2" stroke-linecap="round" d="M183 65l17 4" />
-                  <path class="brow-right" fill="none" stroke="#7c522d" stroke-width="2.2" stroke-linecap="round" d="M237 65l-17 4" />
-                </g>
-              </g>
+          <span class="spider-sense-fx" aria-hidden="true">⚡</span>
+          <svg class="hero-svg" viewBox="0 0 24 26" shape-rendering="crispEdges" aria-hidden="true">
+            <!-- Web-line / Crouch Shadow -->
+            <rect x="6" y="24" width="12" height="2" fill="#040710" />
+            <!-- Mask Head (Red + Web Lines) -->
+            <rect x="7" y="2" width="10" height="2" fill="#ff2a3c" />
+            <rect x="6" y="4" width="12" height="7" fill="#ff2a3c" />
+            <rect x="7" y="11" width="10" height="2" fill="#ff2a3c" />
+            <!-- Mask Black Trim & Eyes -->
+            <rect x="7" y="5" width="4" height="4" fill="#0b0f1e" />
+            <rect x="13" y="5" width="4" height="4" fill="#0b0f1e" />
+            <rect class="hero-eye" x="8" y="6" width="2" height="2" fill="#ffffff" />
+            <rect class="hero-eye" x="14" y="6" width="2" height="2" fill="#ffffff" />
+            <rect x="11" y="3" width="2" height="2" fill="#9c1524" />
+            <!-- Suit Torso (Red Center + Blue Sides) -->
+            <rect x="6" y="13" width="3" height="6" fill="#1752d8" />
+            <rect x="15" y="13" width="3" height="6" fill="#1752d8" />
+            <rect x="9" y="13" width="6" height="6" fill="#ff2a3c" />
+            <!-- Black Chest Spider -->
+            <rect x="11" y="15" width="2" height="2" fill="#0b0f1e" />
+            <rect x="10" y="14" width="1" height="1" fill="#0b0f1e" />
+            <rect x="13" y="14" width="1" height="1" fill="#0b0f1e" />
+            <!-- Animated Arms / Web Shooter Pose -->
+            <g class="hero-arm">
+              <rect x="4" y="14" width="2" height="4" fill="#ff2a3c" />
+              <rect x="18" y="14" width="3" height="3" fill="#ff2a3c" />
+              <rect x="20" y="13" width="2" height="2" fill="#28e0ff" class="web-spark" />
             </g>
-
-            <!-- Articulated Sleeved Left Hand Resting on Table Edge -->
-            <g class="dealer-hand-group hand-left">
-              <!-- Forearm Sleeve emerging organically from mantle -->
-              <path fill="#170e08" stroke="#472d19" stroke-width="1.5" d="M62 174c12-26 32-44 62-48l10 20c-16 8-28 20-32 30Z" />
-              <!-- Mossy Cuff -->
-              <path fill="#2c2214" stroke="#634526" stroke-width="1.3" d="M114 123l18 22-8 6-18-22Z" />
-              <!-- Hand Palm & Knuckles -->
-              <path fill="#4a301c" stroke="#140b05" stroke-width="1.5" d="M126 130c12 2 22 9 25 18l-22 10c-8-4-12-12-10-20Z" />
-              <!-- Woodcut Hand Lines -->
-              <path fill="none" stroke="#855a34" stroke-width="1.1" d="M129 136c6 2 11 5 14 10M124 142c5 2 9 5 11 9" />
-              <!-- 5 Articulated Fingers resting on table -->
-              <path class="finger f1" fill="#543720" stroke="#140b05" stroke-width="1.4" d="M148 142c7 2 14 7 18 13l-5 4c-5-4-10-8-16-11Z" />
-              <path class="finger f2" fill="#5c3d24" stroke="#140b05" stroke-width="1.4" d="M142 148c6 6 9 14 10 22l-6 1c-2-7-5-14-10-19Z" />
-              <path class="finger f3" fill="#583a22" stroke="#140b05" stroke-width="1.4" d="M132 152c4 7 6 15 6 22l-6 0c-1-7-3-13-6-19Z" />
-              <path class="finger f4" fill="#4f331d" stroke="#140b05" stroke-width="1.4" d="M122 153c2 6 3 13 3 20l-5-1c-1-6-2-12-4-17Z" />
-            </g>
-
-            <!-- Articulated Sleeved Right Hand Resting on Table Edge -->
-            <g class="dealer-hand-group hand-right">
-              <path fill="#170e08" stroke="#472d19" stroke-width="1.5" d="M358 174c-12-26-32-44-62-48l-10 20c16 8 28 20 32 30Z" />
-              <path fill="#2c2214" stroke="#634526" stroke-width="1.3" d="M306 123l-18 22 8 6 18-22Z" />
-              <path fill="#4a301c" stroke="#140b05" stroke-width="1.5" d="M294 130c-12 2-22 9-25 18l22 10c8-4 12-12 10-20Z" />
-              <path fill="none" stroke="#855a34" stroke-width="1.1" d="M291 136c-6 2-11 5-14 10M296 142c-5 2-9 5-11 9" />
-              <path class="finger f1" fill="#543720" stroke="#140b05" stroke-width="1.4" d="M272 142c-7 2-14 7-18 13l5 4c5-4 10-8 16-11Z" />
-              <path class="finger f2" fill="#5c3d24" stroke="#140b05" stroke-width="1.4" d="M278 148c-6 6-9 14-10 22l6 1c2-7 5-14 10-19Z" />
-              <path class="finger f3" fill="#583a22" stroke="#140b05" stroke-width="1.4" d="M288 152c-4 7-6 15-6 22l6 0c1-7 3-13 6-19Z" />
-              <path class="finger f4" fill="#4f331d" stroke="#140b05" stroke-width="1.4" d="M298 153c-2 6-3 13-3 20l5-1c1-6 2-12 4-17Z" />
-            </g>
+            <!-- Legs -->
+            <rect x="7" y="19" width="4" height="5" fill="#1752d8" />
+            <rect x="13" y="19" width="4" height="5" fill="#1752d8" />
+            <rect x="7" y="22" width="4" height="2" fill="#ff2a3c" />
+            <rect x="13" y="22" width="4" height="2" fill="#ff2a3c" />
           </svg>
+          <span class="hero-tag hero-tag--spidey">SPIDEY</span>
+        </button>
+
+        <!-- Central Spidey-Tracker Pixel Radar Node -->
+        <div class="tracker-radar" aria-hidden="true">
+          <div class="radar-ring"></div>
+          <div class="radar-sweep"></div>
+          <div class="radar-blip"></div>
+          <span class="radar-code">NET-0616</span>
         </div>
 
-        <!-- Right Mirrored Candle (symmetrically mirrored copy of left candle!) -->
-        <div class="candle-prop candle-prop--right" id="candle-right" aria-hidden="true">
-          <div class="prop-glow"></div>
-          <div class="prop-smoke"></div>
-          <div class="prop-flame"></div>
-          <svg class="prop-candle-svg prop-candle-svg--mirrored" viewBox="0 0 72 82">
-            <path fill="#3a2711" stroke="#c9923b" stroke-width="1.2" d="M60 60c7 0 10 3 9 7-1 4-5 5-11 4" />
-            <path fill="#5c3e1a" stroke="#180e06" stroke-width="1.5" d="M8 62c0 8 12 14 28 14s28-6 28-14l-5-5H13l-5 5Z" />
-            <ellipse fill="#8d652a" stroke="#180e06" stroke-width="1.2" cx="36" cy="60" rx="25" ry="7" />
-            <path fill="#c7ad7c" stroke="#180e06" stroke-width="1" d="M18 61c4-4 10-3 18-3s15-1 18 3c-2 4-9 6-18 6s-16-2-18-6Z" />
-            <path fill="#e3cea4" stroke="#180e06" stroke-width="1.5" d="M24 22c2-3 6-1 12-2s10-2 12 1v39c-4 2-20 2-24 0V22Z" />
-            <path fill="#b89b68" d="M24 25c2 2 4 1 5 4v14c0 2 3 2 3 0V27c2 1 3 0 4 2v8c0 2 2.5 2 2.5 0V25c2 1 4 0 5-1v36H24V25Z" />
-            <path stroke="#5b4122" stroke-width="0.9" opacity="0.6" d="M41 26l5 2M42 32l4 2M42 38l4 2M42 44l4 2M42 50l4 2" />
-            <path stroke="#120904" stroke-width="2.4" stroke-linecap="round" d="M36 21c0-3 1-5 2-7" />
+        <!-- Spider-Gwen Interactive 8-Bit Sprite -->
+        <button
+          id="gwen-sprite-btn"
+          class="pixel-hero hero-gwen"
+          type="button"
+          aria-label="Spider-Gwen — tocca per battuta"
+          title="Spider-Gwen"
+        >
+          <span class="spider-sense-fx" aria-hidden="true">⚡</span>
+          <svg class="hero-svg" viewBox="0 0 24 26" shape-rendering="crispEdges" aria-hidden="true">
+            <rect x="6" y="24" width="12" height="2" fill="#040710" />
+            <!-- White Hood + Magenta Lining -->
+            <rect x="6" y="1" width="12" height="2" fill="#f3f6ff" />
+            <rect x="5" y="3" width="14" height="9" fill="#f3f6ff" />
+            <rect x="7" y="4" width="10" height="7" fill="#161b30" />
+            <rect x="6" y="3" width="1" height="8" fill="#ff3ea5" />
+            <rect x="17" y="3" width="1" height="8" fill="#ff3ea5" />
+            <!-- Mask White Interior + Gwen Eyes -->
+            <rect x="8" y="4" width="8" height="7" fill="#f3f6ff" />
+            <rect x="8" y="5" width="3" height="4" fill="#ff3ea5" />
+            <rect x="13" y="5" width="3" height="4" fill="#ff3ea5" />
+            <rect class="hero-eye" x="9" y="6" width="2" height="2" fill="#ffffff" />
+            <rect class="hero-eye" x="13" y="6" width="2" height="2" fill="#ffffff" />
+            <!-- Suit Torso (White Chest + Black Sides + Cyan Trim) -->
+            <rect x="6" y="13" width="3" height="6" fill="#161b30" />
+            <rect x="15" y="13" width="3" height="6" fill="#161b30" />
+            <rect x="9" y="13" width="6" height="6" fill="#f3f6ff" />
+            <rect x="9" y="13" width="1" height="6" fill="#ff3ea5" />
+            <rect x="14" y="13" width="1" height="6" fill="#ff3ea5" />
+            <!-- Animated Arms -->
+            <g class="hero-arm">
+              <rect x="3" y="13" width="3" height="3" fill="#ff3ea5" />
+              <rect x="2" y="12" width="2" height="2" fill="#28e0ff" class="web-spark" />
+              <rect x="18" y="14" width="2" height="4" fill="#161b30" />
+            </g>
+            <!-- Legs & Cyan Shoes -->
+            <rect x="7" y="19" width="4" height="5" fill="#161b30" />
+            <rect x="13" y="19" width="4" height="5" fill="#161b30" />
+            <rect x="7" y="22" width="4" height="2" fill="#28e0ff" />
+            <rect x="13" y="22" width="4" height="2" fill="#28e0ff" />
           </svg>
-        </div>
+          <span class="hero-tag hero-tag--gwen">GWEN</span>
+        </button>
       </div>
 
-      <div id="dealer-box" class="dealer-dialogue" role="button" tabindex="0" title="Tocca per completare">
+      <!-- Comms Dialogue Console -->
+      <div id="dealer-box" class="comms-box" role="button" tabindex="0" title="Tocca per completare il messaggio">
+        <div class="comms-header">
+          <span id="speaker-badge" class="comms-speaker">WEB-COMMS // SPIDEY &amp; GWEN</span>
+          <span class="comms-signal">PING OK</span>
+        </div>
         <p id="dealer-text" class="dealer-text"></p>
       </div>
     </section>
 
-    <!-- Tabletop Playfield -->
+    <!-- Main Spidey-Tracker Playfield -->
     <main class="table-playfield">
-      <!-- STEP 1: Parchment Choice Tokens -->
+      <!-- STEP 1: Signal Filters -->
       <section id="step-questions" class="stage-panel active" aria-labelledby="questions-heading">
-        <h1 id="questions-heading" class="sr-only">Scegli animo, offerta e mezzo</h1>
+        <h1 id="questions-heading" class="sr-only">Configura scansione Spidey-Tracker</h1>
 
         <div class="ritual-table">
           <div class="ritual-row">
-            <span class="ritual-heading">I · TOTEM DELL'ANIMO</span>
+            <span class="ritual-heading">[01] FREQUENZA MOOD</span>
             <div class="totem-grid" data-filter="mood">
-              <button type="button" class="wood-totem" data-value="chill">
-                <svg class="totem-art" viewBox="0 0 40 40" aria-hidden="true">
-                  <path fill="currentColor" d="M25 7c-7.2 0-13 5.8-13 13s5.8 13 13 13c2.5 0 4.8-.7 6.8-1.9-5.4-.5-9.6-5-9.6-10.6 0-5.8 4.4-10.5 10-10.9A12.9 12.9 0 0 0 25 7Z" />
-                  <polygon fill="currentColor" points="11,9 12.5,12.5 16,13.5 12.5,14.5 11,18 9.5,14.5 6,13.5 9.5,12.5" />
+              <button type="button" class="tracker-chip" data-value="chill">
+                <svg class="chip-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+                  <rect x="5" y="2" width="5" height="2" fill="currentColor" />
+                  <rect x="3" y="4" width="3" height="8" fill="currentColor" />
+                  <rect x="5" y="12" width="6" height="2" fill="currentColor" />
+                  <rect x="11" y="4" width="2" height="2" fill="#28e0ff" />
                 </svg>
-                <span class="totem-label">Chill</span>
+                <span class="chip-label">Chill</span>
               </button>
 
-              <button type="button" class="wood-totem" data-value="curioso">
-                <svg class="totem-art" viewBox="0 0 40 40" aria-hidden="true">
-                  <path fill="currentColor" fill-rule="evenodd" d="M20 5a15 15 0 1 0 0 30 15 15 0 0 0 0-30Zm0 4a11 11 0 1 1 0 22 11 11 0 0 1 0-22Z" />
-                  <polygon fill="currentColor" points="27,13 18,17 13,27 22,23" />
+              <button type="button" class="tracker-chip" data-value="curioso">
+                <svg class="chip-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+                  <rect x="4" y="2" width="8" height="2" fill="currentColor" />
+                  <rect x="2" y="4" width="2" height="8" fill="currentColor" />
+                  <rect x="12" y="4" width="2" height="8" fill="currentColor" />
+                  <rect x="4" y="12" width="8" height="2" fill="currentColor" />
+                  <rect x="7" y="6" width="3" height="3" fill="#28e0ff" />
                 </svg>
-                <span class="totem-label">Curioso</span>
+                <span class="chip-label">Curioso</span>
               </button>
 
-              <button type="button" class="wood-totem" data-value="cazzeggio">
-                <svg class="totem-art" viewBox="0 0 40 40" aria-hidden="true">
-                  <path fill="currentColor" fill-rule="evenodd" d="M20 6c-6.6 0-12 4.8-12 11.2 0 3.7 1.8 6.4 4.2 8.1V32h15.6v-6.7c2.4-1.7 4.2-4.4 4.2-8.1C32 10.8 26.6 6 20 6Zm-4.5 13a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2Zm9 0a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2Zm-4.5 3 2 3h-4l2-3Z" />
+              <button type="button" class="tracker-chip" data-value="cazzeggio">
+                <svg class="chip-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+                  <rect x="7" y="1" width="3" height="4" fill="#ffd43b" />
+                  <rect x="5" y="5" width="6" height="2" fill="#ffd43b" />
+                  <rect x="4" y="7" width="6" height="2" fill="#ff3ea5" />
+                  <rect x="6" y="9" width="4" height="5" fill="#ffd43b" />
                 </svg>
-                <span class="totem-label">Assurdo</span>
+                <span class="chip-label">Assurdo</span>
               </button>
             </div>
           </div>
 
           <div class="ritual-row">
-            <span class="ritual-heading">II · OFFERTA</span>
+            <span class="ritual-heading">[02] CREDITI DISPONIBILI</span>
             <div class="totem-grid" data-filter="budget">
-              <button type="button" class="parchment-chit" data-value="zero">
-                <svg class="chit-art" viewBox="0 0 32 32" aria-hidden="true">
-                  <path fill="currentColor" fill-rule="evenodd" d="M16 4a12 12 0 1 0 0 24 12 12 0 0 0 0-24ZM9 23 23 9l2 2L11 25l-2-2Z" />
+              <button type="button" class="tracker-chip" data-value="zero">
+                <svg class="chip-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+                  <rect x="4" y="3" width="8" height="10" fill="none" stroke="currentColor" stroke-width="2" />
+                  <rect x="4" y="11" width="8" height="2" fill="#28e0ff" />
+                  <rect x="10" y="3" width="2" height="2" fill="#28e0ff" />
                 </svg>
-                <span class="chit-label">€0</span>
+                <span class="chip-label">€0</span>
               </button>
 
-              <button type="button" class="parchment-chit" data-value="leggero">
-                <svg class="chit-art" viewBox="0 0 32 32" aria-hidden="true">
-                  <path fill="currentColor" d="M16 4C16 4 7 15 7 20.5a9 9 0 0 0 18 0C25 15 16 4 16 4Zm-3.2 18c-.5-2.1.4-5 2-7.2-.2 2.6.6 5.2 2 6.8-1.4 1.1-3.1 1.4-4 .4Z" />
+              <button type="button" class="tracker-chip" data-value="leggero">
+                <svg class="chip-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+                  <rect x="5" y="2" width="6" height="12" fill="#ffd43b" />
+                  <rect x="3" y="4" width="10" height="8" fill="#ffd43b" />
+                  <rect x="7" y="4" width="2" height="8" fill="#101a36" />
                 </svg>
-                <span class="chit-label">&lt; 15€</span>
+                <span class="chip-label">&lt; 15€</span>
               </button>
 
-              <button type="button" class="parchment-chit" data-value="senza_freni">
-                <svg class="chit-art" viewBox="0 0 32 32" aria-hidden="true">
-                  <path fill="currentColor" d="M8 6h16l-2 9c-.7 3.2-2.8 5.2-5 5.8V26h5v3H10v-3h5v-5.2c-2.2-.6-4.3-2.6-5-5.8L8 6Z" />
+              <button type="button" class="tracker-chip" data-value="senza_freni">
+                <svg class="chip-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+                  <rect x="2" y="5" width="5" height="6" fill="#ff3ea5" />
+                  <rect x="9" y="5" width="5" height="6" fill="#28e0ff" />
+                  <rect x="6" y="7" width="4" height="2" fill="#ffd43b" />
                 </svg>
-                <span class="chit-label">Libero</span>
+                <span class="chip-label">Libero</span>
               </button>
             </div>
           </div>
 
           <div class="ritual-row">
-            <span class="ritual-heading">III · VIAGGIO</span>
+            <span class="ritual-heading">[03] MODALITÀ SPOSTAMENTO</span>
             <div class="totem-grid totem-grid--two" data-filter="car">
-              <button type="button" class="map-scrap" data-value="false">
-                <svg class="chit-art" viewBox="0 0 32 32" aria-hidden="true">
-                  <ellipse fill="currentColor" cx="11" cy="12" rx="3.4" ry="5.6" />
-                  <circle fill="currentColor" cx="11" cy="21" r="2.2" />
-                  <ellipse fill="currentColor" cx="21" cy="18" rx="3.4" ry="5.6" />
-                  <circle fill="currentColor" cx="21" cy="27" r="2.2" />
+              <button type="button" class="tracker-chip" data-value="false">
+                <svg class="chip-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+                  <rect x="3" y="4" width="4" height="6" fill="currentColor" />
+                  <rect x="9" y="6" width="4" height="6" fill="#28e0ff" />
                 </svg>
-                <span class="chit-label">A piedi</span>
+                <span class="chip-label">A piedi</span>
               </button>
 
-              <button type="button" class="map-scrap" data-value="true">
-                <svg class="chit-art" viewBox="0 0 32 32" aria-hidden="true">
-                  <path fill="currentColor" fill-rule="evenodd" d="M10 9a7 7 0 1 0 5.6 11.2H22v3h3v-3h3v-4H15.6A7 7 0 0 0 10 9Zm0 4a3 3 0 1 1 0 6 3 3 0 0 1 0-6Z" />
+              <button type="button" class="tracker-chip" data-value="true">
+                <svg class="chip-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+                  <rect x="3" y="6" width="10" height="5" fill="#ff2a3c" />
+                  <rect x="5" y="4" width="6" height="2" fill="#28e0ff" />
+                  <rect x="4" y="11" width="3" height="2" fill="#ffffff" />
+                  <rect x="9" y="11" width="3" height="2" fill="#ffffff" />
                 </svg>
-                <span class="chit-label">In auto</span>
+                <span class="chip-label">In auto</span>
               </button>
             </div>
           </div>
         </div>
 
         <div class="table-actions">
-          <button id="draw-btn" type="button" class="brass-bell-btn" disabled>
-            <svg class="bell-svg" viewBox="0 0 28 28" width="22" height="22" aria-hidden="true">
-              <path fill="currentColor" d="M14 3c-.9 0-1.6.7-1.6 1.6v.6A7.5 7.5 0 0 0 6.5 12.5c0 4.6-2 6.8-3 7.8v1.7h21v-1.7c-1-1-3-3.2-3-7.8A7.5 7.5 0 0 0 15.6 5.2v-.6C15.6 3.7 14.9 3 14 3Zm-3 20a3 3 0 0 0 6 0h-6Z" />
-            </svg>
-            <span>Suona e Pesca</span>
+          <button id="draw-btn" type="button" class="pixel-action-btn" disabled>
+            <span>SCAN &amp; PESCA 3 NODI</span>
           </button>
-          <button id="random-btn" type="button" class="etched-link">
-            Scegli tu per noi
+          <button id="random-btn" type="button" class="pixel-link-btn">
+            [ AUTO-SCAN CASUALE ]
           </button>
         </div>
       </section>
 
-      <!-- STEP 2: 3 Carved Slots on the Wood Planks -->
+      <!-- STEP 2: 3 Pixel Mission Cards -->
       <section id="step-draw" class="stage-panel hidden" aria-labelledby="draw-heading">
         <div class="panel-header">
-          <h2 id="draw-heading" class="panel-title">Scegli una Carta</h2>
+          <h2 id="draw-heading" class="panel-title">3 SEGNALI RILEVATI</h2>
           <p id="filter-summary" class="panel-subtitle"></p>
         </div>
 
         <div id="cards-board" class="cards-board" role="list"></div>
 
         <div class="table-footer-actions">
-          <button id="back-to-questions-btn" type="button" class="etched-link">
-            ← Cambia i segni sul tavolo
+          <button id="back-to-questions-btn" type="button" class="pixel-link-btn">
+            ← RICONFIGURA RADAR
           </button>
         </div>
       </section>
 
-      <!-- STEP 3: 3D Flip Reveal + Crimson Wax Seal -->
+      <!-- STEP 3: Glitch Flip Reveal + Twist -->
       <section id="step-reveal" class="stage-panel hidden" aria-labelledby="reveal-heading">
-        <h2 id="reveal-heading" class="sr-only">L'inganno del Mazziere</h2>
+        <h2 id="reveal-heading" class="sr-only">Twist della missione</h2>
 
         <div class="reveal-wrapper">
           <div id="reveal-card" class="reveal-card">
             <div class="reveal-face reveal-face--front">
               <div class="occult-back">
-                <svg viewBox="0 0 120 120" width="90" height="90" class="occult-sigil" aria-hidden="true">
-                  <polygon points="60,10 110,98 10,98" fill="none" stroke="currentColor" stroke-width="4" />
-                  <circle cx="60" cy="69" r="18" fill="none" stroke="currentColor" stroke-width="3" />
-                  <circle cx="60" cy="69" r="7" fill="currentColor" />
-                </svg>
+                <span class="glitch-badge">DECRIPTING NODE...</span>
                 <span id="reveal-front-title" class="occult-title"></span>
                 <span id="reveal-front-sub" class="occult-sub"></span>
               </div>
             </div>
 
             <div class="reveal-face reveal-face--back">
-              <div class="insc-card-head">
+              <div class="mission-card-head">
                 <span id="reveal-card-title" class="card-title"></span>
                 <span id="reveal-card-cost" class="cost-stamp"></span>
               </div>
               <span id="reveal-card-sub" class="card-subtitle"></span>
 
-              <div class="wax-seal-row">
-                <div class="wax-seal" aria-hidden="true">
-                  <span>INGANNO SVELATO</span>
-                </div>
+              <div class="twist-badge-row">
+                <span class="twist-alert-badge">⚡ TWIST SBLOCCATO</span>
               </div>
 
               <h3 id="twist-title" class="twist-title"></h3>
@@ -413,17 +377,16 @@
         </div>
 
         <div class="reveal-actions">
-          <button id="complete-btn" type="button" class="brass-bell-btn brass-bell-btn--blood">
-            <span>Patto Stretto · Incidi la Tacca</span>
+          <button id="complete-btn" type="button" class="pixel-action-btn pixel-action-btn--cyan">
+            <span>MISSIONE COMPLETATA · SALVA LOG</span>
           </button>
 
           <div class="secondary-actions">
-            <button id="sacrifice-btn" type="button" class="sacrifice-btn">
-              <span aria-hidden="true">🗡</span>
-              <span id="sacrifice-label">Sacrifica e Ripesca</span>
+            <button id="sacrifice-btn" type="button" class="pixel-abort-btn">
+              <span id="sacrifice-label">CAMBIA NODO (1x)</span>
             </button>
-            <button id="cancel-reveal-btn" type="button" class="etched-link">
-              Torna al tavolo
+            <button id="cancel-reveal-btn" type="button" class="pixel-link-btn">
+              TORNA AL RADAR
             </button>
           </div>
         </div>
@@ -433,30 +396,21 @@
         </p>
       </section>
 
-      <!-- STEP 4: Pact Sealed -->
+      <!-- STEP 4: Mission Logged -->
       <section id="step-complete" class="stage-panel hidden" aria-labelledby="complete-heading">
         <div class="pact-plaque">
-          <div class="plaque-candles" aria-hidden="true">
-            <span class="candle-icon candle-icon--lg">
-              <span class="candle-flame"></span>
-              <svg class="candle-svg" viewBox="0 0 24 28" width="18" height="22" aria-hidden="true">
-                <path fill="#1a1108" stroke="#6c5132" stroke-width="1" d="M12 2v4" />
-                <path fill="#d8c39b" d="M7 7c1.5-1.2 3.2.8 5 0s3.4-1.3 5 0v14H7V7Z" />
-                <path fill="#8e6526" d="M3 21h18l-2 4H5l-2-4Z" />
-              </svg>
-            </span>
-          </div>
-          <h2 id="complete-heading" class="pact-title">Patto Inciso</h2>
+          <span class="plaque-tag">MISSION LOGGED // OK</span>
+          <h2 id="complete-heading" class="pact-title">SEGNALE ARCHIVIATO</h2>
           <p id="complete-card-name" class="pact-card-name"></p>
 
           <div class="tally-box">
-            <span class="tally-label">Serate Vissute</span>
+            <span class="tally-label">SERATE VISSUTE INSIEME</span>
             <div id="complete-tally-marks" class="tally-marks" aria-hidden="true"></div>
             <strong id="complete-streak-number" class="tally-number">1</strong>
           </div>
 
           <div id="jolly-unlock-banner" class="jolly-banner hidden">
-            <span class="jolly-badge">CARTA JOLLY SBLOCCATA</span>
+            <span class="jolly-badge">★ BONUS MULTIVERSO SBLOCCATO</span>
             <h3 id="jolly-unlock-title" class="jolly-title"></h3>
             <p id="jolly-unlock-rule" class="jolly-rule"></p>
           </div>
@@ -465,54 +419,54 @@
         </div>
 
         <div class="table-actions">
-          <button id="new-night-btn" type="button" class="brass-bell-btn">
-            <span>Torna al Tavolo</span>
+          <button id="new-night-btn" type="button" class="pixel-action-btn">
+            <span>NUOVA SCANSIONE</span>
           </button>
         </div>
       </section>
     </main>
   </div>
 
-  <!-- Modal: Intagli sul Tavolo -->
+  <!-- Modal: Web-Watch Log & Jolly Cards -->
   <div id="ledger-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="ledger-title">
     <div class="modal-parchment">
       <div class="modal-header">
-        <h2 id="ledger-title" class="modal-title">Intagli sul Tavolo</h2>
-        <button id="close-ledger-btn" type="button" class="modal-close" aria-label="Chiudi">✕</button>
+        <h2 id="ledger-title" class="modal-title">WEB-WATCH // LOG</h2>
+        <button id="close-ledger-btn" type="button" class="modal-close" aria-label="Chiudi">X</button>
       </div>
 
       <div class="ledger-stats">
         <div class="ledger-stat-card">
-          <span class="stat-label">Serate Vissute</span>
+          <span class="stat-label">SERATE VISSUTE</span>
           <strong id="ledger-streak" class="stat-value">0</strong>
-          <div id="ledger-tally" class="tally-marks tally-marks--dark" aria-hidden="true"></div>
+          <div id="ledger-tally" class="tally-marks" aria-hidden="true"></div>
         </div>
         <div class="ledger-stat-card">
-          <span class="stat-label">Prossima Jolly</span>
+          <span class="stat-label">PROSSIMA JOLLY</span>
           <strong id="ledger-next-jolly" class="stat-value">tra 5</strong>
           <span class="stat-hint">Non si azzera mai</span>
         </div>
       </div>
 
       <div class="ledger-section">
-        <h3 class="ledger-subtitle">Carte Jolly Segrete</h3>
+        <h3 class="ledger-subtitle">CARTE JOLLY SEGRETE</h3>
         <div id="jolly-list" class="jolly-list"></div>
       </div>
 
       <div class="ledger-section">
-        <h3 class="ledger-subtitle">Ultime Carte Giocate</h3>
+        <h3 class="ledger-subtitle">ULTIME MISSIONI</h3>
         <ul id="history-list" class="history-list"></ul>
       </div>
 
       <div class="ledger-footer">
         <button id="reset-progress-btn" type="button" class="danger-link">
-          Azzera tacche
+          RESETTA LOG LOCALE
         </button>
       </div>
     </div>
   </div>
 
-  <script src="./cards.js?v=7"></script>
-  <script src="./app.js?v=7"></script>
+  <script src="./cards.js?v=8"></script>
+  <script src="./app.js?v=8"></script>
 </body>
 </html>

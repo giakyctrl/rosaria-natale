@@ -1,13 +1,11 @@
-const CACHE_NAME = "il-tavolo-v7";
+const CACHE_NAME = "spidey-tracker-v8";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",
-  "./style.css?v=7",
-  "./app.js?v=7",
-  "./cards.js?v=7",
+  "./style.css?v=8",
+  "./app.js?v=8",
+  "./cards.js?v=8",
   "./manifest.webmanifest",
-  "./assets/table-wood.jpg",
-  "./assets/parchment.jpg",
   "./assets/icon-192.png",
   "./assets/icon-512.png"
 ];
