@@ -37,17 +37,28 @@ body {
   overflow-x: hidden;
 }
 
-/* Spidey-Tracker Retro RPG Map Grid & CRT Scanlines */
+/* Spidey-Tracker Retro RPG Map Grid & Pixel Skyline (Always visible on iPhone & Desktop) */
 .tracker-grid-bg {
   position: fixed;
   inset: 0;
+  width: 100%;
+  height: 100dvh;
   pointer-events: none;
-  background-color: var(--bg-space);
+  background-color: transparent;
   background-image:
-    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
-    radial-gradient(circle at 50% 24%, rgba(26, 92, 255, 0.16) 0%, rgba(7, 11, 22, 0.96) 65%);
-  background-size: 28px 28px, 28px 28px, 100% 100%;
+    linear-gradient(to right, rgba(40, 224, 255, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(40, 224, 255, 0.14) 1px, transparent 1px);
+  background-size: 26px 26px;
+  z-index: 1;
+}
+
+.pixel-skyline-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  pointer-events: none;
+  image-rendering: pixelated;
   z-index: 0;
 }
 
@@ -136,17 +147,10 @@ body {
 
 .brand-title {
   font-family: var(--font-pixel);
-  font-size: 0.72rem;
-  letter-spacing: 0.06em;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
   color: var(--spidey-red);
   text-shadow: 2px 2px 0 #000, -1px 0 0 var(--neon-cyan);
-}
-
-.brand-sub {
-  font-family: var(--font-vt);
-  font-size: 0.92rem;
-  letter-spacing: 0.08em;
-  color: var(--neon-cyan);
 }
 
 .hud-actions {
@@ -240,8 +244,8 @@ body {
 }
 
 .hero-svg {
-  width: 76px;
-  height: 82px;
+  width: 84px;
+  height: 90px;
   image-rendering: pixelated;
   filter: drop-shadow(3px 3px 0 #000);
   animation: heroIdleBounce 1.2s steps(2) infinite;
@@ -1036,6 +1040,14 @@ body {
   color: var(--spidey-red);
 }
 
+.dimension-jump-badge {
+  font-family: var(--font-pixel);
+  font-size: 1.02rem;
+  color: var(--neon-cyan);
+  text-shadow: 2px 2px 0 #000;
+  letter-spacing: 0.08em;
+}
+
 .tally-number {
   font-family: var(--font-pixel);
   font-size: 1.4rem;
@@ -1285,14 +1297,30 @@ body {
     gap: 7px;
   }
 
+  .hud-bar {
+    padding: 6px 8px;
+    gap: 6px;
+  }
+
+  .brand-mark {
+    gap: 7px;
+  }
+
+  .brand-pixel-logo {
+    width: 30px;
+    height: 30px;
+  }
+
   .brand-title {
-    font-size: 0.54rem;
+    font-size: 0.52rem;
+    letter-spacing: 0.04em;
     white-space: nowrap;
   }
 
-  .brand-sub {
-    font-size: 0.72rem;
-    white-space: nowrap;
+  .pixel-hud-btn {
+    padding: 4px 7px;
+    font-size: 0.56rem;
+    min-height: 32px;
   }
 
   .radar-code {
@@ -1306,8 +1334,8 @@ body {
   }
 
   .hero-svg {
-    width: 62px;
-    height: 68px;
+    width: 70px;
+    height: 75px;
   }
 
   .tracker-radar {

@@ -27,48 +27,82 @@
 
   const COMMS_LINES = {
     welcome: {
-      speaker: "WEB-COMMS // SPIDEY",
-      text: "Ehi Rosaria! Segnale agganciato. Scegliete mood, crediti e mezzo per avviare lo scan!"
+      speaker: "WEB-COMMS // JACKY & ROS",
+      text: "Segnale pronto! Scegliete mood, crediti e mezzo per avviare lo scan (cliccateci per parlare!)."
     },
     ready: {
-      speaker: "WEB-COMMS // GWEN",
-      text: "Parametri pronti sul tracker. Premi SCAN per individuare tre possibili missioni!"
+      speaker: "WEB-COMMS // ROS",
+      text: "Parametri caricati! Dai Jacky, premi SCAN prima che cambi idea."
     },
     drawnExact: {
       speaker: "SPIDEY-SENSE // ATTIVO",
-      text: "Tre nodi agganciati in città! Ma attenti: il vero twist si decripta solo dopo la scelta."
+      text: "Tre nodi agganciati! Scegliete la missione, il twist si sblocca solo dopo il clic."
     },
     drawnFallback: {
-      speaker: "WEB-COMMS // GWEN",
-      text: "Segnale stretto stasera... ho esteso il radar ai nodi vicini per darvi tre opzioni."
+      speaker: "WEB-COMMS // ROS",
+      text: "Segnale stretto stasera... ho allargato il radar ai nodi vicini per darvi 3 scelte."
     },
     sacrifice: {
-      speaker: "WEB-COMMS // SPIDEY",
-      text: "Rotta ricalibrata! Cambio nodo eseguito, ma avete un solo reroll per scansione."
+      speaker: "WEB-COMMS // JACKY",
+      text: "Cambio rotta eseguito! Ma vale una volta sola, niente scuse adesso."
     },
     noSacrificeLeft: {
-      speaker: "WEB-COMMS // GWEN",
-      text: "Cambio nodo già usato! Tenetevi questa missione o tornate al radar."
+      speaker: "WEB-COMMS // ROS",
+      text: "Cambio già usato! O fate questa o tornate al radar."
     },
     complete: {
-      speaker: "WEB-WATCH // OK!",
-      text: "Missione salvata nel log! Ottimo lavoro squadra, alla prossima uscita."
+      speaker: "DIMENSION SHIFT // OK",
+      text: "Salto dimensionale riuscito! Nuova Terra registrata nel log."
     }
   };
 
-  const SPIDEY_POKE_LINES = [
-    "Il mio Senso di Ragno pizzica... siete ancora indecisi?",
-    "Thwip! Nessun criminale stasera, solo voi due in giro.",
-    "Fidatevi di Ned: questo tracker non sbaglia mai!",
-    "Se non scegliete entro 10 secondi decido io!"
-  ];
-
-  const GWEN_POKE_LINES = [
-    "Dai Rosaria, scegli un nodo prima che cambi dimensione!",
-    "Io voto sempre per l'opzione più assurda.",
-    "Le cuffie e un bel giro di notte battono qualsiasi piano noioso.",
-    "Pronta a lanciare una ragnatela sul prossimo posto!"
-  ];
+  // Interactive couple bickering exchanges when tapping Jacky or Ros!
+  const BICKER_EXCHANGES = {
+    jacky: [
+      {
+        first: "Ros, se dici di nuovo 'boh non lo so' ti lancio una ragnatela sul telefono!",
+        replySpeaker: "WEB-COMMS // ROS",
+        reply: "Parla quello che ci mette 40 minuti a scegliere cosa ordinare!"
+      },
+      {
+        first: "Il mio Senso di Ragno dice che vuoi solo stare sotto la coperta.",
+        replySpeaker: "WEB-COMMS // ROS",
+        reply: "E ha pure ragione, quindi muoviti a premere SCAN!"
+      },
+      {
+        first: "Stasera guido io e decido la playlist. Fine della discussione.",
+        replySpeaker: "WEB-COMMS // ROS",
+        reply: "Certo, come no... intanto clicca la carta che ti dico io!"
+      },
+      {
+        first: "Ammetti che questo Spidey-Tracker è più figo di qualsiasi idea avevi in mente.",
+        replySpeaker: "WEB-COMMS // ROS",
+        reply: "Sì sì, bravissimo... adesso sbrighiamoci a uscire però!"
+      }
+    ],
+    ros: [
+      {
+        first: "Stasera comando io, Jacky. Tu guida e non fare commenti!",
+        replySpeaker: "WEB-COMMS // JACKY",
+        reply: "Agli ordini, capo... ma la mancia al bar la lasci tu stavolta!"
+      },
+      {
+        first: "Se esce una sfida assurda giuro che ti lascio a piedi!",
+        replySpeaker: "WEB-COMMS // JACKY",
+        reply: "Tranquilla, torno a casa oscillando con le ragnatele!"
+      },
+      {
+        first: "Jacky, smettila di toccarmi l'icona e guarda le carte sul radar!",
+        replySpeaker: "WEB-COMMS // JACKY",
+        reply: "Ehi, stavo solo testando se funzionava il Senso di Ragno!"
+      },
+      {
+        first: "Io voto per qualcosa di chill... oppure di folle. Decidi tu. No scherzo, decido io.",
+        replySpeaker: "WEB-COMMS // JACKY",
+        reply: "Ecco perché ci serviva un'app per scegliere!"
+      }
+    ]
+  };
 
   // --- 8-Bit Pixel-Art SVG Icons per Card (shape-rendering="crispEdges") ---
   const PIXEL_ART = {
@@ -390,6 +424,7 @@
     sacrificeUsed: false,
     usedFallback: false,
     typeTimer: null,
+    replyTimer: null,
     currentLine: ""
   };
 
@@ -399,6 +434,8 @@
     heroDuo: document.getElementById("hero-duo"),
     spideySpriteBtn: document.getElementById("spidey-sprite-btn"),
     gwenSpriteBtn: document.getElementById("gwen-sprite-btn"),
+    radarDimension: document.getElementById("radar-dimension"),
+    commsDimBadge: document.getElementById("comms-dim-badge"),
     speakerBadge: document.getElementById("speaker-badge"),
     dealerBox: document.getElementById("dealer-box"),
     dealerText: document.getElementById("dealer-text"),
@@ -435,6 +472,7 @@
     cancelRevealBtn: document.getElementById("cancel-reveal-btn"),
 
     completeCardName: document.getElementById("complete-card-name"),
+    completeDimensionLabel: document.getElementById("complete-dimension-label"),
     completeTallyMarks: document.getElementById("complete-tally-marks"),
     completeStreakNumber: document.getElementById("complete-streak-number"),
     jollyUnlockBanner: document.getElementById("jolly-unlock-banner"),
@@ -445,6 +483,7 @@
 
     ledgerModal: document.getElementById("ledger-modal"),
     closeLedgerBtn: document.getElementById("close-ledger-btn"),
+    ledgerDimension: document.getElementById("ledger-dimension"),
     ledgerStreak: document.getElementById("ledger-streak"),
     ledgerTally: document.getElementById("ledger-tally"),
     ledgerNextJolly: document.getElementById("ledger-next-jolly"),
@@ -468,7 +507,11 @@
     }
   }
 
-  function sayLine(payload, customSpeaker = null) {
+  function sayLine(payload, customSpeaker = null, keepReplyTimer = false) {
+    if (!keepReplyTimer && state.replyTimer) {
+      clearTimeout(state.replyTimer);
+      state.replyTimer = null;
+    }
     const speaker = typeof payload === "object" ? payload.speaker : customSpeaker || "WEB-COMMS";
     const text = typeof payload === "object" ? payload.text : payload;
     if (dom.speakerBadge && speaker) {
@@ -502,26 +545,43 @@
     }, 16);
   }
 
-  let spideyIdx = 0;
-  let gwenIdx = 0;
+  let jackyIdx = 0;
+  let rosIdx = 0;
   function handleHeroPoke(who) {
-    const btn = who === "spidey" ? dom.spideySpriteBtn : dom.gwenSpriteBtn;
+    if (state.replyTimer) {
+      clearTimeout(state.replyTimer);
+      state.replyTimer = null;
+    }
+    const btn = who === "jacky" ? dom.spideySpriteBtn : dom.gwenSpriteBtn;
+    const otherBtn = who === "jacky" ? dom.gwenSpriteBtn : dom.spideySpriteBtn;
     if (btn) {
       btn.classList.remove("is-poked");
       void btn.offsetWidth;
       btn.classList.add("is-poked");
-      setTimeout(() => btn.classList.remove("is-poked"), 750);
+      setTimeout(() => btn.classList.remove("is-poked"), 700);
     }
-    if (who === "spidey") {
-      const line = SPIDEY_POKE_LINES[spideyIdx % SPIDEY_POKE_LINES.length];
-      spideyIdx += 1;
-      sayLine(line, "WEB-COMMS // SPIDEY");
-    } else {
-      const line = GWEN_POKE_LINES[gwenIdx % GWEN_POKE_LINES.length];
-      gwenIdx += 1;
-      sayLine(line, "WEB-COMMS // GWEN");
-    }
+
+    const list = BICKER_EXCHANGES[who];
+    const idx = who === "jacky" ? jackyIdx++ : rosIdx++;
+    const pair = list[idx % list.length];
+    const firstSpeaker = who === "jacky" ? "WEB-COMMS // JACKY" : "WEB-COMMS // ROS";
+
+    sayLine(pair.first, firstSpeaker, true);
     sfx.webThwip();
+
+    // Partner automatically claps back to bicker!
+    const waitMs = Math.min(2600, Math.max(1350, pair.first.length * 24 + 450));
+    state.replyTimer = setTimeout(() => {
+      if (otherBtn) {
+        otherBtn.classList.remove("is-poked");
+        void otherBtn.offsetWidth;
+        otherBtn.classList.add("is-poked");
+        setTimeout(() => otherBtn.classList.remove("is-poked"), 700);
+      }
+      sayLine(pair.reply, pair.replySpeaker, true);
+      sfx.chipTap();
+      state.replyTimer = null;
+    }, waitMs);
   }
 
   // --- Screen Navigation ---
@@ -553,8 +613,15 @@
     return chunks.join(" ");
   }
 
+  function getDimensionCode(streakNum) {
+    return `TERRA-${String(streakNum + 1).padStart(2, "0")}`;
+  }
+
   function updateHud() {
+    const dimCode = getDimensionCode(progress.streak);
     dom.streakCount.textContent = String(progress.streak);
+    if (dom.radarDimension) dom.radarDimension.textContent = dimCode;
+    if (dom.commsDimBadge) dom.commsDimBadge.textContent = dimCode;
     dom.sfxToggle.setAttribute("aria-pressed", String(progress.sfxEnabled));
     dom.sfxIconOn.classList.toggle("hidden", !progress.sfxEnabled);
     dom.sfxIconOff.classList.toggle("hidden", progress.sfxEnabled);
@@ -796,7 +863,7 @@
       }, 120);
     });
 
-    sayLine(card.dealerComment, "SPIDEY & GWEN // TWIST");
+    sayLine(card.dealerComment, "JACKY & ROS // TWIST");
   }
 
   function handleSacrifice() {
@@ -828,25 +895,24 @@
 
     setHeroMood("neutral");
 
+    const visitedDim = getDimensionCode(progress.streak);
     progress.streak += 1;
     progress.recentIds = [
       state.selectedCard.id,
       ...progress.recentIds.filter((id) => id !== state.selectedCard.id)
     ].slice(0, 6);
 
-    const today = new Date().toLocaleDateString("it-IT", {
-      day: "2-digit",
-      month: "short"
-    });
     progress.history = [
-      { id: state.selectedCard.id, title: state.selectedCard.title, date: today },
+      { id: state.selectedCard.id, title: state.selectedCard.title, dimension: visitedDim },
       ...progress.history
     ].slice(0, 12);
 
     saveProgress(progress);
     updateHud();
 
+    const newDim = getDimensionCode(progress.streak);
     dom.completeCardName.textContent = `${state.selectedCard.title} — ${state.selectedCard.twistTitle}`;
+    if (dom.completeDimensionLabel) dom.completeDimensionLabel.textContent = newDim;
     dom.completeStreakNumber.textContent = String(progress.streak);
     dom.completeTallyMarks.innerHTML = renderTallyHTML(progress.streak);
 
@@ -882,6 +948,9 @@
 
   // --- Ledger Modal ---
   function openLedgerModal() {
+    if (dom.ledgerDimension) {
+      dom.ledgerDimension.textContent = getDimensionCode(progress.streak);
+    }
     dom.ledgerStreak.textContent = String(progress.streak);
     dom.ledgerTally.innerHTML = renderTallyHTML(progress.streak);
 
@@ -917,7 +986,8 @@
     } else {
       progress.history.forEach((entry) => {
         const li = document.createElement("li");
-        li.textContent = `${entry.date} — ${entry.title}`;
+        const prefix = entry.dimension || entry.date || "TERRA-01";
+        li.textContent = `${prefix} — ${entry.title}`;
         dom.historyList.appendChild(li);
       });
     }
@@ -956,8 +1026,8 @@
     sfx.chipTap();
   });
 
-  dom.spideySpriteBtn.addEventListener("click", () => handleHeroPoke("spidey"));
-  dom.gwenSpriteBtn.addEventListener("click", () => handleHeroPoke("gwen"));
+  dom.spideySpriteBtn.addEventListener("click", () => handleHeroPoke("jacky"));
+  dom.gwenSpriteBtn.addEventListener("click", () => handleHeroPoke("ros"));
 
   dom.dealerBox.addEventListener("click", finishTypingNow);
   dom.dealerBox.addEventListener("keydown", (e) => {
