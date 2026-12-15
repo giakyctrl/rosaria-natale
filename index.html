@@ -18,7 +18,7 @@
     href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Special+Elite&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./style.css?v=4" />
+  <link rel="stylesheet" href="./style.css?v=6" />
 </head>
 <body>
   <!-- Inline SVG filter for organic hand-cut Inscryption edges -->
@@ -60,7 +60,13 @@
         >
           <span class="candle-icon" aria-hidden="true">
             <span class="candle-flame"></span>
-            <span class="candle-wax"></span>
+            <svg class="candle-svg" viewBox="0 0 24 28" width="15" height="18" aria-hidden="true">
+              <path fill="#1a1108" stroke="#6c5132" stroke-width="1" d="M12 2v4" />
+              <path fill="#d8c39b" d="M7 7c1.5-1.2 3.2.8 5 0s3.4-1.3 5 0v14H7V7Z" />
+              <path fill="#bfa474" d="M9 8v6c0 1.2 1.8 1.2 1.8 0V9.5c.8.8 1.6.2 2.2-.2V12c0 1 1.4 1 1.4 0V8.2L17 8v13H7V8.5c.7.4 1.3.2 2-.5Z" />
+              <path fill="#8e6526" d="M3 21h18l-2 4H5l-2-4Z" />
+              <path fill="none" stroke="#c9923b" stroke-width="1.3" d="M19 21.5c2 0 3 .8 3 2s-1 1.8-2.6 1.8" />
+            </svg>
           </span>
           <span class="hud-label">Intagli</span>
           <strong id="streak-count">0</strong>
@@ -101,8 +107,7 @@
         <div class="cabin-candle-prop" aria-hidden="true">
           <div class="prop-glow"></div>
           <div class="prop-flame"></div>
-          <div class="prop-wick"></div>
-          <div class="prop-wax"></div>
+          <img src="./assets/candle.jpg" alt="" class="prop-candle-img" loading="eager" decoding="async" />
         </div>
 
         <div class="dealer-frame">
@@ -114,13 +119,18 @@
               loading="eager"
               decoding="async"
             />
-            <div class="dealer-eyes" aria-hidden="true">
-              <span class="eye-socket left"><span class="eye-pupil"></span></span>
-              <span class="eye-socket right"><span class="eye-pupil"></span></span>
-            </div>
           </div>
           <div class="dealer-aura" aria-hidden="true"></div>
         </div>
+
+        <img
+          src="./assets/dealer-hands.jpg"
+          alt=""
+          class="dealer-hands-img"
+          loading="eager"
+          decoding="async"
+          aria-hidden="true"
+        />
       </div>
 
       <div id="dealer-box" class="dealer-dialogue" role="button" tabindex="0" title="Tocca per completare">
@@ -306,8 +316,7 @@
         </div>
 
         <p class="golden-rule">
-          <strong>Regola d'oro:</strong> sicurezza alla guida e buon senso vengono sempre prima del Mazziere.
-          Se un posto è chiuso o non gira, sacrifica la carta senza rimorsi.
+          <strong>Regola d'oro:</strong> la sicurezza alla guida deve essere al primo posto, però ovviamente se una cosa non vi va di farla, vaffanculo, chi se ne frega, non fatela.
         </p>
       </section>
 
@@ -317,7 +326,13 @@
           <div class="plaque-candles" aria-hidden="true">
             <span class="candle-icon candle-icon--lg">
               <span class="candle-flame"></span>
-              <span class="candle-wax"></span>
+              <svg class="candle-svg" viewBox="0 0 24 28" width="18" height="22" aria-hidden="true">
+                <path fill="#1a1108" stroke="#6c5132" stroke-width="1" d="M12 2v4" />
+                <path fill="#d8c39b" d="M7 7c1.5-1.2 3.2.8 5 0s3.4-1.3 5 0v14H7V7Z" />
+                <path fill="#bfa474" d="M9 8v6c0 1.2 1.8 1.2 1.8 0V9.5c.8.8 1.6.2 2.2-.2V12c0 1 1.4 1 1.4 0V8.2L17 8v13H7V8.5c.7.4 1.3.2 2-.5Z" />
+                <path fill="#8e6526" d="M3 21h18l-2 4H5l-2-4Z" />
+                <path fill="none" stroke="#c9923b" stroke-width="1.3" d="M19 21.5c2 0 3 .8 3 2s-1 1.8-2.6 1.8" />
+              </svg>
             </span>
           </div>
           <h2 id="complete-heading" class="pact-title">Patto Inciso</h2>
@@ -386,7 +401,7 @@
     </div>
   </div>
 
-  <script src="./cards.js?v=4"></script>
-  <script src="./app.js?v=4"></script>
+  <script src="./cards.js?v=6"></script>
+  <script src="./app.js?v=6"></script>
 </body>
 </html>

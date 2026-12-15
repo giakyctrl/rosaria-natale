@@ -50,26 +50,22 @@
     "Fuori fa freddo. Qui almeno c'è fuoco."
   ];
 
-  // --- Interactive Dealer Eye-Tracking & Poke ---
-  function trackDealerEyes(clientX, clientY) {
+  // --- Interactive Dealer Slam & Poke ---
+  function triggerDealerSlam() {
     if (!dom.dealerPortrait) return;
-    const rect = dom.dealerPortrait.getBoundingClientRect();
-    const cx = rect.left + rect.width / 2;
-    const cy = rect.top + rect.height * 0.42;
-    const dx = clientX - cx;
-    const dy = clientY - cy;
-    const angle = Math.atan2(dy, dx);
-    const dist = Math.min(2.6, Math.hypot(dx, dy) / 65);
-    const x = Math.cos(angle) * dist;
-    const y = Math.sin(angle) * dist;
-    dom.dealerPortrait.style.setProperty("--eye-x", `${x.toFixed(2)}px`);
-    dom.dealerPortrait.style.setProperty("--eye-y", `${y.toFixed(2)}px`);
+    dom.dealerPortrait.classList.remove("is-slamming");
+    void dom.dealerPortrait.offsetWidth;
+    dom.dealerPortrait.classList.add("is-slamming");
+    setTimeout(() => {
+      dom.dealerPortrait.classList.remove("is-slamming");
+    }, 520);
   }
 
   let pokeIndex = 0;
   function handleDealerPoke() {
     const prevMood = dom.dealerPortrait.getAttribute("data-mood") || "neutral";
     setDealerMood("glare");
+    triggerDealerSlam();
     const line = DEALER_POKE_LINES[pokeIndex % DEALER_POKE_LINES.length];
     pokeIndex += 1;
     typeDealerLine(line);
@@ -77,36 +73,36 @@
       if (dom.dealerPortrait.getAttribute("data-mood") === "glare") {
         setDealerMood(prevMood === "glare" ? "neutral" : prevMood);
       }
-    }, 1100);
-    sfx.woodTap();
+    }, 950);
+    sfx.tableSlam();
   }
 
-  // --- Solid-Black Woodblock SVG Artwork Library (Inscryption Style) ---
+  // --- Rich Inscryption-Style Woodblock Scene Artwork Library ---
   const WOODCUT_ART = {
-    netflix: `<svg class="woodcut-svg" viewBox="0 0 64 64"><path fill="currentColor" fill-rule="evenodd" d="M8 14h48v32H8V14Zm6 6v20h36V20H14Z"/><polygon fill="currentColor" points="27,23 27,37 40,30"/><path fill="currentColor" d="M22 49h20v4H22zM18 8l6 5-3 2-5-5zM46 8l-6 5 3 2 5-5z"/></svg>`,
-    coccole: `<svg class="woodcut-svg" viewBox="0 0 64 64"><path fill="currentColor" fill-rule="evenodd" d="M32 54C20 44 10 34 10 22a11 11 0 0 1 22-3.5A11 11 0 0 1 54 22c0 12-10 22-22 32Zm-8-29c2.5-2.8 5.8-2.4 8 .6 2.2-3 5.5-3.4 8-.6-2.4 3.5-5.6 4.2-8 2-2.4 2.2-5.6 1.5-8-2Z"/></svg>`,
-    drink: `<svg class="woodcut-svg" viewBox="0 0 64 64"><path fill="currentColor" d="M13 13h38L35 34v16h9v4H20v-4h9V34L13 13Zm10 5 9 11 9-11H23Z"/><polygon fill="currentColor" points="40,6 47,4 43,11"/></svg>`,
-    compass: `<svg class="woodcut-svg" viewBox="0 0 64 64"><path fill="currentColor" fill-rule="evenodd" d="M32 7a25 25 0 1 0 0 50 25 25 0 0 0 0-50Zm0 6a19 19 0 1 1 0 38 19 19 0 0 1 0-38Z"/><polygon fill="currentColor" points="43,21 28,28 21,43 36,36"/><circle cx="32" cy="32" r="2.6" fill="#d8c094"/></svg>`,
-    radio: `<svg class="woodcut-svg" viewBox="0 0 64 64"><path fill="currentColor" fill-rule="evenodd" d="M8 22h48v30H8V22Zm13 15a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm13-9h16v4H34v-4Zm0 8h16v4H34v-4Zm0 8h12v4H34v-4Z"/><polygon fill="currentColor" points="16,22 48,7 50,11 20,22"/></svg>`,
-    anchor: `<svg class="woodcut-svg" viewBox="0 0 64 64"><path fill="currentColor" fill-rule="evenodd" d="M32 7a7 7 0 0 0-3 13.3V24h-9v5h9v17.4c-6.2-.8-10.7-4.5-12.5-10.2l-5.5 2c2.5 8.8 10 14.3 21 14.3s18.5-5.5 21-14.3l-5.5-2c-1.8 5.7-6.3 9.4-12.5 10.2V29h9v-5h-9v-3.7A7 7 0 0 0 32 7Zm0 4a3 3 0 1 1 0 6 3 3 0 0 1 0-6Z"/></svg>`,
-    alley: `<svg class="woodcut-svg" viewBox="0 0 64 64"><path fill="currentColor" fill-rule="evenodd" d="M10 56V27a22 22 0 0 1 44 0v29H40V32a8 8 0 0 0-16 0v24H10Zm22-37a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z"/></svg>`,
-    icecream: `<svg class="woodcut-svg" viewBox="0 0 64 64"><path fill="currentColor" d="M20 29h24L32 57 20 29Zm-1-3a9 9 0 0 1 5-14 10 10 0 0 1 16 0 9 9 0 0 1 5 14H19Z"/></svg>`,
-    cathedral: `<svg class="woodcut-svg" viewBox="0 0 64 64"><path fill="currentColor" fill-rule="evenodd" d="M30 6h4v6l18 15v29H12V27l18-15V6Zm2 14a7 7 0 1 0 0 14 7 7 0 0 0 0-14Zm-6 36V42a6 6 0 0 1 12 0v14H26Z"/></svg>`,
-    walk: `<svg class="woodcut-svg" viewBox="0 0 64 64"><path fill="currentColor" d="M14 54V14h19l-5 10h-9v30h-5Zm-6 0h48v4H8v-4ZM48 12a6 6 0 1 1 0 12 6 6 0 0 1 0-12Z"/></svg>`,
-    cart: `<svg class="woodcut-svg" viewBox="0 0 64 64"><path fill="currentColor" d="M8 12h11l6 24h23l7-18H21l-1.5-6H8Zm17 34a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm20 0a5 5 0 1 1 0 10 5 5 0 0 1 0-10Z"/></svg>`,
-    film: `<svg class="woodcut-svg" viewBox="0 0 64 64"><path fill="currentColor" fill-rule="evenodd" d="M10 14h44v36H10V14Zm13 5v26h18V19H23Zm-9 2v6h5v-6h-5Zm0 10v6h5v-6h-5Zm0 10v6h5v-6h-5Zm31-20v6h5v-6h-5Zm0 10v6h5v-6h-5Zm0 10v6h5v-6h-5Z"/></svg>`,
-    kitchen: `<svg class="woodcut-svg" viewBox="0 0 64 64"><path fill="currentColor" d="M9 28h46v5h-3v6a14 14 0 0 1-14 14H26A14 14 0 0 1 12 39v-6H9v-5Zm15-16c4 4 0 8 3 12h-5c-3-4 1-8-2-12h4Zm14 0c4 4 0 8 3 12h-5c-3-4 1-8-2-12h4Z"/></svg>`,
-    lookout: `<svg class="woodcut-svg" viewBox="0 0 64 64"><path fill="currentColor" fill-rule="evenodd" d="M17 27h26l9 13v9H10v-9l7-13Zm4 20a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm22 0a5 5 0 1 0 0 10 5 5 0 0 0 0-10ZM46 10a8 8 0 1 1-8 8 6.5 6.5 0 0 0 8-8Z"/></svg>`,
-    plate: `<svg class="woodcut-svg" viewBox="0 0 64 64"><path fill="currentColor" fill-rule="evenodd" d="M32 15a19 19 0 1 0 0 38 19 19 0 0 0 0-38Zm0 8a11 11 0 1 1 0 22 11 11 0 0 1 0-22ZM8 14h4v38H8V14Zm44 0h4v38h-4V14Z"/></svg>`,
-    pastry: `<svg class="woodcut-svg" viewBox="0 0 64 64"><path fill="currentColor" d="M14 44a18 18 0 0 1 36 0H14Zm18-26a5 5 0 1 1 0 10 5 5 0 0 1 0-10ZM10 48h44v5H10v-5Z"/></svg>`,
-    book: `<svg class="woodcut-svg" viewBox="0 0 64 64"><path fill="currentColor" fill-rule="evenodd" d="M10 14h18l4 4 4-4h18v38H35l-3 4-3-4H10V14Zm22 8v26h17V20H36l-4 2Zm-2 0-4-2H15v28h15V22Z"/><circle fill="#d8c094" cx="42" cy="33" r="4"/></svg>`,
-    music: `<svg class="woodcut-svg" viewBox="0 0 64 64"><path fill="currentColor" d="M27 42V13l26-5v29a8 8 0 1 1-5-7.4V17l-16 3v24a8 8 0 1 1-5-7.4Z"/></svg>`,
-    croissant: `<svg class="woodcut-svg" viewBox="0 0 64 64"><path fill="currentColor" d="M10 39c4-14 14-20 22-20s18 6 22 20c-6 4-14 4-22 0-8 4-16 4-22 0Zm15-29c3 4 0 7 2 10h-4c-2-3 1-6-2-10h4Zm14 0c3 4 0 7 2 10h-4c-2-3 1-6-2-10h4Z"/></svg>`,
-    feast: `<svg class="woodcut-svg" viewBox="0 0 64 64"><path fill="currentColor" d="M15 14h16v12a8 8 0 0 1-6 7.7V46h6v4H15v-4h6V33.7A8 8 0 0 1 15 26V14Zm22 0h16v12a8 8 0 0 1-6 7.7V46h6v4H37v-4h6V33.7A8 8 0 0 1 37 26V14Z"/></svg>`,
-    coffee: `<svg class="woodcut-svg" viewBox="0 0 64 64"><path fill="currentColor" d="M14 25h28v15a12 12 0 0 1-12 12h-4a12 12 0 0 1-12-12V25Zm28 4h6a6 6 0 0 1 0 12h-6v-4h5a2 2 0 0 0 0-4h-5v-4ZM21 10c4 4 0 8 3 12h-4c-3-4 1-8-3-12h4Zm11 0c4 4 0 8 3 12h-4c-3-4 1-8-3-12h4ZM12 54h34v4H12v-4Z"/></svg>`,
-    tree: `<svg class="woodcut-svg" viewBox="0 0 64 64"><path fill="currentColor" d="M32 7 16 29h10L12 47h17v10h6V47h17L38 29h10L32 7Z"/></svg>`,
-    pizza: `<svg class="woodcut-svg" viewBox="0 0 64 64"><path fill="currentColor" fill-rule="evenodd" d="M11 17c13-6 29-6 42 0L32 56 11 17Zm19 11a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm6 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg>`,
-    camera: `<svg class="woodcut-svg" viewBox="0 0 64 64"><path fill="currentColor" fill-rule="evenodd" d="M9 21h12l4-7h14l4 7h12v29H9V21Zm23 5a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 5a5 5 0 1 1 0 10 5 5 0 0 1 0-10Z"/></svg>`
+    netflix: `<svg class="woodcut-svg" viewBox="0 0 80 64"><path fill="currentColor" opacity="0.16" d="M4 4h72v56H4z"/><path fill="currentColor" fill-rule="evenodd" d="M14 12h52v34H14V12Zm5 5v24h42V17H19Z"/><polygon fill="currentColor" points="35,22 35,36 48,29"/><path fill="currentColor" d="M26 49h28v4H26zM8 55h64v5H8zM24 6l6 5-3 2-5-5zM56 6l-6 5 3 2 5-5z"/><circle cx="12" cy="14" r="1.5" fill="currentColor"/><circle cx="68" cy="14" r="1.5" fill="currentColor"/></svg>`,
+    coccole: `<svg class="woodcut-svg" viewBox="0 0 80 64"><path fill="currentColor" d="M8 46c12-6 52-6 64 0v14H8V46Z" opacity="0.2"/><path fill="currentColor" fill-rule="evenodd" d="M40 52C26 42 15 32 15 20a12 12 0 0 1 25-4 12 12 0 0 1 25 4c0 12-11 22-25 32Zm-9-28c2.6-2.8 6.2-2.4 9 .8 2.8-3.2 6.4-3.6 9-.8-2.6 3.5-6 4.2-9 2-3 2.2-6.4 1.5-9-2Z"/><path fill="currentColor" d="M12 10l2 3 3 1-3 1-2 3-2-3-3-1 3-1 2-3Zm56 2l1.5 2.5 2.5.8-2.5.8-1.5 2.5-1.5-2.5-2.5-.8 2.5-.8L68 12Z"/></svg>`,
+    drink: `<svg class="woodcut-svg" viewBox="0 0 80 64"><path fill="currentColor" d="M10 52h60v6H10z" opacity="0.22"/><path fill="currentColor" d="M18 14h44L44 35v15h10v4H26v-4h10V35L18 14Zm10 5 12 12 12-12H28Z"/><polygon fill="currentColor" points="48,6 56,4 51,12"/><path fill="currentColor" d="M13 22l4-4 2 2-4 4zm50 8l5-3 1.5 2.5-5 3z"/></svg>`,
+    compass: `<svg class="woodcut-svg" viewBox="0 0 80 64"><path fill="currentColor" fill-rule="evenodd" d="M40 7a25 25 0 1 0 0 50 25 25 0 0 0 0-50Zm0 5a20 20 0 1 1 0 40 20 20 0 0 1 0-40Z"/><polygon fill="currentColor" points="51,21 36,28 29,43 44,36"/><circle cx="40" cy="32" r="2.6" fill="#d8c094"/><path fill="currentColor" d="M40 2v6M40 56v6M10 32h6M64 32h6M10 14h10v2H10zm50 34h10v2H60z"/></svg>`,
+    radio: `<svg class="woodcut-svg" viewBox="0 0 80 64"><path fill="currentColor" fill-rule="evenodd" d="M12 22h56v32H12V22Zm14 16a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm15-10h21v4H41v-4Zm0 8h21v4H41v-4Zm0 8h16v4H41v-4Z"/><polygon fill="currentColor" points="20,22 56,6 58,10 25,22"/><path fill="currentColor" d="M62 8c4 2 6 5 7 9l-3 1c-.8-3-2.5-5.5-5.5-7L62 8Z"/></svg>`,
+    anchor: `<svg class="woodcut-svg" viewBox="0 0 80 64"><path fill="currentColor" d="M4 48c9-4 15 3 24 0s15 3 24 0 15 3 24 0v12H4V48Z" opacity="0.28"/><path fill="currentColor" fill-rule="evenodd" d="M40 6a7 7 0 0 0-3 13.3V23h-10v5h10v16.4c-6.2-.8-10.7-4.5-12.5-10.2l-5.5 2c2.5 8.8 10 14.3 21 14.3s18.5-5.5 21-14.3l-5.5-2c-1.8 5.7-6.3 9.4-12.5 10.2V28h10v-5H43v-3.7A7 7 0 0 0 40 6Zm0 4a3 3 0 1 1 0 6 3 3 0 0 1 0-6Z"/><path fill="currentColor" d="M62 10a6 6 0 1 1-6 6 4.8 4.8 0 0 0 6-6Z"/></svg>`,
+    alley: `<svg class="woodcut-svg" viewBox="0 0 80 64"><path fill="currentColor" fill-rule="evenodd" d="M12 58V26a28 28 0 0 1 56 0v32H50V32a10 10 0 0 0-20 0v26H12Zm28-40a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Z"/><path fill="currentColor" d="M4 55h72v4H4z" opacity="0.35"/><path fill="currentColor" d="M22 24h4v6h-4zm32 0h4v6h-4z"/></svg>`,
+    icecream: `<svg class="woodcut-svg" viewBox="0 0 80 64"><path fill="currentColor" d="M26 29h28L40 58 26 29Zm-1-3a9.5 9.5 0 0 1 5.5-14.5 10.5 10.5 0 0 1 19 0A9.5 9.5 0 0 1 55 26H25Z"/><path fill="currentColor" d="M14 48l6-4 3 3-6 4zm48-26l6-3 2 3-6 3z"/></svg>`,
+    cathedral: `<svg class="woodcut-svg" viewBox="0 0 80 64"><path fill="currentColor" d="M4 50h72v10H4z" opacity="0.22"/><path fill="currentColor" fill-rule="evenodd" d="M38 5h4v7l22 16v30H16V28L38 12V5Zm2 15a8 8 0 1 0 0 16 8 8 0 0 0 0-16Zm-7 38V43a7 7 0 0 1 14 0v15H33Z"/><path fill="currentColor" d="M64 11a5 5 0 1 1-5 5 4 4 0 0 0 5-5Z"/></svg>`,
+    walk: `<svg class="woodcut-svg" viewBox="0 0 80 64"><path fill="currentColor" d="M6 52h68v6H6z" opacity="0.25"/><path fill="currentColor" d="M20 52V14h20l-5 10h-10v28h-5Zm38-40a6 6 0 1 1 0 12 6 6 0 0 1 0-12Z"/><path fill="currentColor" d="M34 46c8-8 18-8 28 0l-3 4c-8-6-15-6-22 0l-3-4Z"/></svg>`,
+    cart: `<svg class="woodcut-svg" viewBox="0 0 80 64"><path fill="currentColor" d="M12 12h12l7 25h25l8-19H27l-2-6H12Zm19 35a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Zm22 0a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Z"/><path fill="currentColor" d="M34 22h22v4H34z"/></svg>`,
+    film: `<svg class="woodcut-svg" viewBox="0 0 80 64"><path fill="currentColor" fill-rule="evenodd" d="M14 13h52v38H14V13Zm15 5v28h22V18H29Zm-11 2v6h6v-6h-6Zm0 10v6h6v-6h-6Zm0 10v6h6v-6h-6Zm38-20v6h6v-6h-6Zm0 10v6h6v-6h-6Zm0 10v6h6v-6h-6Z"/><polygon fill="currentColor" points="36,25 36,39 48,32"/></svg>`,
+    kitchen: `<svg class="woodcut-svg" viewBox="0 0 80 64"><path fill="currentColor" d="M14 28h52v5h-4v6a15 15 0 0 1-15 15H33A15 15 0 0 1 18 39v-6h-4v-5Zm17-17c4 4 0 8 3 13h-5c-3-5 1-9-2-13h4Zm16 0c4 4 0 8 3 13h-5c-3-5 1-9-2-13h4Z"/><path fill="currentColor" d="M8 54h64v4H8z" opacity="0.25"/></svg>`,
+    lookout: `<svg class="woodcut-svg" viewBox="0 0 80 64"><path fill="currentColor" d="M4 48h72v12H4z" opacity="0.25"/><path fill="currentColor" fill-rule="evenodd" d="M22 27h28l10 13v10H14V40l8-13Zm5 21a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm26 0a5 5 0 1 0 0 10 5 5 0 0 0 0-10ZM58 8a8 8 0 1 1-8 8 6.5 6.5 0 0 0 8-8Z"/><circle cx="18" cy="14" r="1.8" fill="currentColor"/><circle cx="30" cy="10" r="1.4" fill="currentColor"/></svg>`,
+    plate: `<svg class="woodcut-svg" viewBox="0 0 80 64"><path fill="currentColor" fill-rule="evenodd" d="M40 14a19 19 0 1 0 0 38 19 19 0 0 0 0-38Zm0 8a11 11 0 1 1 0 22 11 11 0 0 1 0-22ZM12 14h4v38h-4V14Zm52 0h4v38h-4V14Z"/><path fill="currentColor" d="M10 14h8v10h-8z"/></svg>`,
+    pastry: `<svg class="woodcut-svg" viewBox="0 0 80 64"><path fill="currentColor" d="M20 44a20 20 0 0 1 40 0H20Zm20-28a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11ZM14 48h52v6H14v-6Z"/><circle cx="18" cy="18" r="2" fill="currentColor"/><circle cx="62" cy="18" r="2" fill="currentColor"/></svg>`,
+    book: `<svg class="woodcut-svg" viewBox="0 0 80 64"><path fill="currentColor" fill-rule="evenodd" d="M14 13h22l4 4 4-4h22v40H43l-3 4-3-4H14V13Zm26 8v27h21V19H44l-4 2Zm-2 0-4-2H19v29h19V21Z"/><circle fill="#d8c094" cx="51" cy="33" r="4.5"/><circle fill="currentColor" cx="51" cy="33" r="2"/></svg>`,
+    music: `<svg class="woodcut-svg" viewBox="0 0 80 64"><path fill="currentColor" d="M31 42V13l30-6v30a8 8 0 1 1-5-7.4V17l-20 4v23a8 8 0 1 1-5-7.4Z"/><path fill="currentColor" d="M12 20h6v24h-6zm8 6h4v12h-4z" opacity="0.3"/></svg>`,
+    croissant: `<svg class="woodcut-svg" viewBox="0 0 80 64"><path fill="currentColor" d="M14 40c5-15 16-21 26-21s21 6 26 21c-7 4-16 4-26 0-10 4-19 4-26 0Zm18-30c3 4 0 7 2 10h-4c-2-3 1-6-2-10h4Zm16 0c3 4 0 7 2 10h-4c-2-3 1-6-2-10h4Z"/><path fill="currentColor" d="M12 49h56v4H12z" opacity="0.24"/></svg>`,
+    feast: `<svg class="woodcut-svg" viewBox="0 0 80 64"><path fill="currentColor" d="M18 14h18v12a9 9 0 0 1-7 8.7V46h7v4H18v-4h7V34.7A9 9 0 0 1 18 26V14Zm26 0h18v12a9 9 0 0 1-7 8.7V46h7v4H44v-4h7V34.7A9 9 0 0 1 44 26V14Z"/><path fill="currentColor" d="M10 53h60v5H10z" opacity="0.25"/></svg>`,
+    coffee: `<svg class="woodcut-svg" viewBox="0 0 80 64"><path fill="currentColor" d="M20 25h30v15a13 13 0 0 1-13 13h-4a13 13 0 0 1-13-13V25Zm30 4h7a6.5 6.5 0 0 1 0 13h-7v-4h6a2.5 2.5 0 0 0 0-5h-6v-4ZM28 9c4 4 0 8 3 13h-4c-3-5 1-9-3-13h4Zm12 0c4 4 0 8 3 13h-4c-3-5 1-9-3-13h4ZM16 55h38v4H16v-4Z"/></svg>`,
+    tree: `<svg class="woodcut-svg" viewBox="0 0 80 64"><path fill="currentColor" d="M8 53h64v5H8z" opacity="0.25"/><path fill="currentColor" d="M40 6 20 29h12L16 47h20v8h8v-8h20L48 29h12L40 6Z"/><circle cx="62" cy="14" r="4" fill="currentColor"/></svg>`,
+    pizza: `<svg class="woodcut-svg" viewBox="0 0 80 64"><path fill="currentColor" fill-rule="evenodd" d="M17 16c15-6 31-6 46 0L40 56 17 16Zm21 11a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4Zm7 9a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4Zm-10 4a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z"/></svg>`,
+    camera: `<svg class="woodcut-svg" viewBox="0 0 80 64"><path fill="currentColor" fill-rule="evenodd" d="M13 21h14l4-7h18l4 7h14v30H13V21Zm27 5a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 5a5 5 0 1 1 0 10 5 5 0 0 1 0-10Z"/></svg>`
   };
 
   function getSigilIcon(key) {
@@ -155,7 +151,7 @@
     }
   }
 
-  // --- Procedural Web Audio SFX & Cabin Ambience ---
+  // --- Procedural Web Audio SFX & Cabin Ambience (iOS Safari Tuned) ---
   class SoundEngine {
     constructor(enabled) {
       this.enabled = enabled;
@@ -163,11 +159,15 @@
       this.ambienceStarted = false;
       this.ambienceGain = null;
       this.crackleTimer = null;
+      this.unlocked = false;
     }
 
     ensureContext() {
       if (!this.enabled) return null;
       try {
+        if (navigator.audioSession && navigator.audioSession.type !== "playback") {
+          navigator.audioSession.type = "playback";
+        }
         if (!this.ctx) {
           const AudioCtx = window.AudioContext || window.webkitAudioContext;
           if (AudioCtx) {
@@ -176,6 +176,14 @@
         }
         if (this.ctx && this.ctx.state === "suspended") {
           this.ctx.resume().catch(() => {});
+        }
+        if (this.ctx && !this.unlocked) {
+          this.unlocked = true;
+          const silent = this.ctx.createBuffer(1, 1, 22050);
+          const src = this.ctx.createBufferSource();
+          src.buffer = silent;
+          src.connect(this.ctx.destination);
+          src.start(0);
         }
         if (this.ctx && !this.ambienceStarted) {
           this.startCabinAmbience();
@@ -193,34 +201,41 @@
 
         const master = this.ctx.createGain();
         master.gain.setValueAtTime(0.0001, this.ctx.currentTime);
-        master.gain.exponentialRampToValueAtTime(this.enabled ? 0.032 : 0.0001, this.ctx.currentTime + 2.2);
+        master.gain.exponentialRampToValueAtTime(
+          this.enabled ? 0.11 : 0.0001,
+          this.ctx.currentTime + 1.4
+        );
         master.connect(this.ctx.destination);
         this.ambienceGain = master;
 
-        // Low warm wood-cabin harmonic drone (D2 + A2)
-        const freqs = [73.42, 110.0];
-        freqs.forEach((f, idx) => {
+        // Warm dark-cabin D-minor harmonic drone audible on small phone speakers
+        const voices = [
+          { freq: 146.83, type: "triangle", gain: 0.42 },
+          { freq: 220.0, type: "sine", gain: 0.34 },
+          { freq: 261.63, type: "sine", gain: 0.18 }
+        ];
+        voices.forEach((v) => {
           const osc = this.ctx.createOscillator();
           const filter = this.ctx.createBiquadFilter();
           const g = this.ctx.createGain();
-          osc.type = idx === 0 ? "triangle" : "sine";
-          osc.frequency.value = f;
+          osc.type = v.type;
+          osc.frequency.value = v.freq;
           filter.type = "lowpass";
-          filter.frequency.value = 180;
-          g.gain.value = idx === 0 ? 0.55 : 0.35;
+          filter.frequency.value = 480;
+          g.gain.value = v.gain;
           osc.connect(filter);
           filter.connect(g);
           g.connect(master);
           osc.start();
         });
 
-        // Subtle random hearth crackle
+        // Subtle cabin hearth crackle
         this.crackleTimer = setInterval(() => {
           if (!this.enabled || !this.ctx || this.ctx.state !== "running") return;
-          if (Math.random() > 0.52) {
-            this.playNoise(0.035, 1900 + Math.random() * 1400, 0.014, 0);
+          if (Math.random() > 0.45) {
+            this.playNoise(0.04, 1750 + Math.random() * 1400, 0.055, 0);
           }
-        }, 950);
+        }, 850);
       } catch {
         // Ignore audio errors on restricted mobile browsers
       }
@@ -236,7 +251,7 @@
         if (this.ambienceGain) {
           const now = this.ctx.currentTime;
           this.ambienceGain.gain.cancelScheduledValues(now);
-          this.ambienceGain.gain.setTargetAtTime(next ? 0.032 : 0.0001, now, 0.25);
+          this.ambienceGain.gain.setTargetAtTime(next ? 0.11 : 0.0001, now, 0.2);
         }
       } catch {
         // Ignore audio errors
@@ -245,11 +260,11 @@
 
     dealerVoiceBlip() {
       if (!this.enabled || !this.ctx || this.ctx.state !== "running") return;
-      const base = 92 + Math.random() * 28;
-      this.playTone(base, 0.042, "triangle", 0.028);
+      const base = 185 + Math.random() * 65;
+      this.playTone(base, 0.048, "triangle", 0.11);
     }
 
-    playTone(freq, duration, type = "triangle", gainPeak = 0.08, delay = 0) {
+    playTone(freq, duration, type = "triangle", gainPeak = 0.2, delay = 0) {
       try {
         const ctx = this.ensureContext();
         if (!ctx) return;
@@ -259,7 +274,7 @@
         osc.type = type;
         osc.frequency.setValueAtTime(freq, now);
         gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.exponentialRampToValueAtTime(gainPeak, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(gainPeak, now + 0.012);
         gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
         osc.connect(gain);
         gain.connect(ctx.destination);
@@ -270,7 +285,7 @@
       }
     }
 
-    playNoise(duration, filterFreq = 900, gainPeak = 0.06, delay = 0) {
+    playNoise(duration, filterFreq = 1100, gainPeak = 0.18, delay = 0) {
       try {
         const ctx = this.ensureContext();
         if (!ctx) return;
@@ -286,7 +301,7 @@
         const filter = ctx.createBiquadFilter();
         filter.type = "bandpass";
         filter.frequency.value = filterFreq;
-        filter.Q.value = 1.2;
+        filter.Q.value = 1.1;
 
         const gain = ctx.createGain();
         const now = ctx.currentTime + delay;
@@ -303,37 +318,43 @@
     }
 
     woodTap() {
-      this.playTone(145, 0.07, "triangle", 0.08);
-      this.playTone(90, 0.09, "sine", 0.06, 0.01);
+      this.playTone(230, 0.08, "triangle", 0.22);
+      this.playTone(135, 0.11, "sine", 0.18, 0.01);
+    }
+
+    tableSlam() {
+      this.playNoise(0.14, 480, 0.24, 0);
+      this.playTone(130, 0.18, "triangle", 0.26, 0);
     }
 
     bellRing() {
-      this.playTone(659.25, 0.75, "sine", 0.08, 0);
-      this.playTone(1318.5, 0.55, "triangle", 0.035, 0.01);
+      this.playTone(880.0, 0.72, "sine", 0.2, 0);
+      this.playTone(1318.5, 0.55, "triangle", 0.11, 0.01);
+      this.playTone(1760.0, 0.42, "sine", 0.06, 0.02);
     }
 
     dealCards() {
       this.bellRing();
-      this.playNoise(0.09, 1400, 0.05, 0.08);
-      this.playNoise(0.09, 1250, 0.05, 0.18);
-      this.playNoise(0.09, 1100, 0.05, 0.28);
+      this.playNoise(0.1, 1500, 0.2, 0.08);
+      this.playNoise(0.1, 1350, 0.2, 0.19);
+      this.playNoise(0.1, 1200, 0.2, 0.3);
     }
 
     revealTwist() {
-      this.playNoise(0.28, 520, 0.08, 0);
-      this.playTone(110, 0.35, "sawtooth", 0.04, 0.06);
-      this.playTone(164.81, 0.45, "triangle", 0.06, 0.12);
+      this.playNoise(0.28, 750, 0.22, 0);
+      this.playTone(196.0, 0.4, "sawtooth", 0.11, 0.06);
+      this.playTone(293.66, 0.5, "triangle", 0.16, 0.12);
     }
 
     sacrifice() {
-      this.playNoise(0.32, 380, 0.09, 0);
-      this.playTone(88, 0.3, "sawtooth", 0.05, 0.04);
+      this.playNoise(0.32, 560, 0.24, 0);
+      this.playTone(146.83, 0.34, "sawtooth", 0.13, 0.04);
     }
 
     sealPact() {
-      this.playTone(220, 0.45, "triangle", 0.07, 0);
-      this.playTone(277.18, 0.55, "triangle", 0.06, 0.1);
-      this.playTone(329.63, 0.7, "sine", 0.07, 0.2);
+      this.playTone(293.66, 0.48, "triangle", 0.18, 0);
+      this.playTone(349.23, 0.56, "triangle", 0.16, 0.1);
+      this.playTone(440.0, 0.72, "sine", 0.18, 0.2);
     }
   }
 
@@ -688,6 +709,7 @@
     state.usedFallback = usedFallback;
 
     setDealerMood("neutral");
+    triggerDealerSlam();
     renderDrawnCards();
     showStep(dom.stepDraw);
     sfx.dealCards();
@@ -954,13 +976,6 @@
     }
   });
 
-  window.addEventListener("pointermove", (e) => {
-    trackDealerEyes(e.clientX, e.clientY);
-  }, { passive: true });
-  window.addEventListener("pointerdown", (e) => {
-    trackDealerEyes(e.clientX, e.clientY);
-  }, { passive: true });
-
   dom.sfxToggle.addEventListener("click", () => {
     progress.sfxEnabled = !progress.sfxEnabled;
     sfx.setEnabled(progress.sfxEnabled);
@@ -996,6 +1011,11 @@
     }
     openLedgerModal();
   });
+
+  // Unlock iOS / mobile Web Audio immediately on first touch/click anywhere
+  const unlockOnce = () => sfx.ensureContext();
+  document.addEventListener("touchstart", unlockOnce, { once: true, passive: true });
+  document.addEventListener("pointerdown", unlockOnce, { once: true, passive: true });
 
   // --- Init ---
   initAmbientEmbers(dom.ambientCanvas);
