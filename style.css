@@ -244,16 +244,12 @@ body {
 }
 
 .hero-svg {
-  width: 80px;
-  height: 96px;
+  width: 108px;
+  height: 116px;
   object-fit: contain;
+  object-position: bottom center;
   image-rendering: pixelated;
   filter: drop-shadow(3px 3px 0 #000);
-  animation: heroIdleBounce 1.2s steps(2) infinite;
-}
-
-.hero-gwen .hero-svg {
-  animation-delay: 0.6s;
 }
 
 @keyframes heroIdleBounce {
@@ -1335,8 +1331,8 @@ body {
   }
 
   .hero-svg {
-    width: 70px;
-    height: 84px;
+    width: 88px;
+    height: 94px;
   }
 
   .tracker-radar {

@@ -1,16 +1,16 @@
-const CACHE_NAME = "spidey-tracker-v11";
+const CACHE_NAME = "spidey-tracker-v12";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",
-  "./style.css?v=11",
-  "./app.js?v=11",
-  "./cards.js?v=11",
+  "./style.css?v=12",
+  "./app.js?v=12",
+  "./cards.js?v=12",
   "./manifest.webmanifest",
   "./assets/icon-192.png",
   "./assets/icon-512.png",
-  "./assets/logo-spider.png?v=11",
-  "./assets/jacky-spidey.png?v=11",
-  "./assets/ros-gwen.png?v=11"
+  "./assets/logo-spider.png?v=12",
+  "./assets/jacky-spidey.gif?v=12",
+  "./assets/ros-gwen.gif?v=12"
 ];
 
 self.addEventListener("install", (event) => {
