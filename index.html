@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#120e0a" />
+  <title>Il Tavolo di Natale · Per Rosaria</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Special+Elite&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="table-vignette" aria-hidden="true"></div>
+  <div class="table-grain" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Top HUD -->
+    <header class="hud-bar">
+      <div class="brand-mark">
+        <span class="brand-sigil" aria-hidden="true">❄</span>
+        <div class="brand-text">
+          <span class="brand-title">IL TAVOLO</span>
+          <span class="brand-sub">Edizione di Natale · Per Rosaria</span>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button
+          id="streak-btn"
+          class="hud-pill"
+          type="button"
+          aria-label="Apri registro serate e carte jolly"
+          title="Serate Vissute e Carte Jolly"
+        >
+          <span class="candle-icon" aria-hidden="true">
+            <span class="candle-flame"></span>
+            <span class="candle-wax"></span>
+          </span>
+          <span class="hud-label">Serate</span>
+          <strong id="streak-count">0</strong>
+        </button>
+
+        <button
+          id="sfx-toggle"
+          class="hud-icon-btn"
+          type="button"
+          aria-pressed="true"
+          aria-label="Attiva o disattiva effetti sonori"
+          title="Audio tattile"
+        >
+          <svg id="sfx-icon-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="sfx-icon-off" class="hidden" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Il Mazziere (Dealer Stage) -->
+    <section class="dealer-stage" aria-live="polite">
+      <div id="dealer-portrait" class="dealer-portrait" data-mood="neutral" aria-hidden="true">
+        <svg viewBox="0 0 220 96" class="dealer-svg">
+          <defs>
+            <radialGradient id="eyeGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ffe7a3" />
+              <stop offset="55%" stop-color="#e59b2c" />
+              <stop offset="100%" stop-color="rgba(229,155,44,0)" />
+            </radialGradient>
+            <radialGradient id="crimsonGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ff9b9b" />
+              <stop offset="55%" stop-color="#b82424" />
+              <stop offset="100%" stop-color="rgba(184,36,36,0)" />
+            </radialGradient>
+          </defs>
+          <!-- Shadow silhouette -->
+          <path
+            d="M38 96 C46 58, 66 18, 110 14 C154 18, 174 58, 182 96 Z"
+            fill="#070503"
+            stroke="#24190f"
+            stroke-width="1.2"
+          />
+          <path
+            d="M66 96 C72 68, 86 42, 110 40 C134 42, 148 68, 154 96"
+            fill="none"
+            stroke="#1b130c"
+            stroke-width="1"
+          />
+          <!-- Eyes halo -->
+          <circle class="eye-halo" cx="88" cy="48" r="14" fill="url(#eyeGlow)" />
+          <circle class="eye-halo" cx="132" cy="48" r="14" fill="url(#eyeGlow)" />
+          <!-- Pupils -->
+          <ellipse class="dealer-eye left" cx="88" cy="48" rx="6.2" ry="4.4" fill="#ffe7a3" />
+          <ellipse class="dealer-eye right" cx="132" cy="48" rx="6.2" ry="4.4" fill="#ffe7a3" />
+          <circle class="dealer-pupil left" cx="88" cy="48" r="2.1" fill="#120a04" />
+          <circle class="dealer-pupil right" cx="132" cy="48" r="2.1" fill="#120a04" />
+        </svg>
+      </div>
+
+      <div id="dealer-box" class="dealer-dialogue" role="button" tabindex="0" title="Tocca per completare il testo">
+        <span class="dealer-tag">IL MAZZIERE</span>
+        <p id="dealer-text" class="dealer-text"></p>
+      </div>
+    </section>
+
+    <!-- Main Interactive Table -->
+    <main class="table-stage">
+      <!-- STEP 1: Domande Lampo -->
+      <section id="step-questions" class="stage-panel active" aria-labelledby="questions-heading">
+        <h1 id="questions-heading" class="sr-only">Scegli atmosfera, budget e mezzo</h1>
+
+        <div class="question-grid">
+          <fieldset class="question-group">
+            <legend class="question-label">
+              <span class="q-num">I.</span> In che mood siete?
+            </legend>
+            <div class="option-row" data-filter="mood">
+              <button type="button" class="wood-option" data-value="chill">
+                <span class="opt-title">Pigro / Chill</span>
+                <span class="opt-desc">Poca fatica, tanta resa</span>
+              </button>
+              <button type="button" class="wood-option" data-value="curioso">
+                <span class="opt-title">Curioso / Giro</span>
+                <span class="opt-desc">Voglia di muoversi</span>
+              </button>
+              <button type="button" class="wood-option" data-value="cazzeggio">
+                <span class="opt-title">Cazzeggio / Assurdo</span>
+                <span class="opt-desc">Zero logica, solo ridere</span>
+              </button>
+            </div>
+          </fieldset>
+
+          <fieldset class="question-group">
+            <legend class="question-label">
+              <span class="q-num">II.</span> Quanto volete spendere?
+            </legend>
+            <div class="option-row" data-filter="budget">
+              <button type="button" class="wood-option" data-value="zero">
+                <span class="opt-title">Zero (€0)</span>
+                <span class="opt-desc">Tasche cucite</span>
+              </button>
+              <button type="button" class="wood-option" data-value="leggero">
+                <span class="opt-title">Leggero (&lt; 15€)</span>
+                <span class="opt-desc">Un drink o uno sfizio</span>
+              </button>
+              <button type="button" class="wood-option" data-value="senza_freni">
+                <span class="opt-title">Senza freni</span>
+                <span class="opt-desc">Stasera non si guarda</span>
+              </button>
+            </div>
+          </fieldset>
+
+          <fieldset class="question-group">
+            <legend class="question-label">
+              <span class="q-num">III.</span> Prendete la macchina?
+            </legend>
+            <div class="option-row option-row--two" data-filter="car">
+              <button type="button" class="wood-option" data-value="false">
+                <span class="opt-title">A piedi</span>
+                <span class="opt-desc">Solo gambe o casa</span>
+              </button>
+              <button type="button" class="wood-option" data-value="true">
+                <span class="opt-title">Macchina pronta</span>
+                <span class="opt-desc">Chiavi in mano</span>
+              </button>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="table-actions">
+          <button id="draw-btn" type="button" class="ritual-btn" disabled>
+            <span class="ritual-btn-glow" aria-hidden="true"></span>
+            <span>Pesca 3 Carte</span>
+          </button>
+          <button id="random-btn" type="button" class="ghost-btn">
+            Scegli tu per noi (Destino casuale)
+          </button>
+        </div>
+      </section>
+
+      <!-- STEP 2: Le 3 Carte sul Tavolo -->
+      <section id="step-draw" class="stage-panel hidden" aria-labelledby="draw-heading">
+        <div class="panel-header">
+          <h2 id="draw-heading" class="panel-title">Scegli una carta dal tavolo</h2>
+          <p id="filter-summary" class="panel-subtitle"></p>
+        </div>
+
+        <div id="cards-board" class="cards-board" role="list">
+          <!-- Injected by app.js -->
+        </div>
+
+        <div class="table-footer-actions">
+          <button id="back-to-questions-btn" type="button" class="ghost-btn">
+            ← Cambia risposte
+          </button>
+        </div>
+      </section>
+
+      <!-- STEP 3: La Rivelazione del Twist -->
+      <section id="step-reveal" class="stage-panel hidden" aria-labelledby="reveal-heading">
+        <h2 id="reveal-heading" class="sr-only">L'inganno del Mazziere</h2>
+
+        <div class="reveal-wrapper">
+          <div id="reveal-card" class="reveal-card">
+            <!-- Front (briefly visible before 3D flip) -->
+            <div class="reveal-face reveal-face--front">
+              <div class="card-corner tl"></div>
+              <div class="card-corner tr"></div>
+              <div class="card-corner bl"></div>
+              <div class="card-corner br"></div>
+              <span id="reveal-front-sigil" class="card-sigil"></span>
+              <h3 id="reveal-front-title" class="card-title"></h3>
+              <p id="reveal-front-sub" class="card-subtitle"></p>
+            </div>
+
+            <!-- Back / Revealed Twist Face -->
+            <div class="reveal-face reveal-face--back">
+              <div class="card-corner tl"></div>
+              <div class="card-corner tr"></div>
+              <div class="card-corner bl"></div>
+              <div class="card-corner br"></div>
+
+              <div class="reveal-header">
+                <span id="reveal-card-title" class="reveal-origin-title"></span>
+                <span id="reveal-card-sub" class="reveal-origin-sub"></span>
+              </div>
+
+              <div class="wax-seal" aria-hidden="true">
+                <span>INGANNO SVELATO</span>
+              </div>
+
+              <h3 id="twist-title" class="twist-title"></h3>
+
+              <div class="twist-scroll">
+                <p id="twist-rule" class="twist-rule"></p>
+              </div>
+
+              <div id="reveal-meta" class="reveal-meta">
+                <!-- Maps link or tags injected here -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal-actions">
+          <button id="complete-btn" type="button" class="ritual-btn">
+            <span class="ritual-btn-glow" aria-hidden="true"></span>
+            <span>Patto Stretto · Sfida Completata</span>
+          </button>
+
+          <div class="secondary-actions">
+            <button id="sacrifice-btn" type="button" class="sacrifice-btn">
+              <span aria-hidden="true">🔥</span>
+              <span id="sacrifice-label">Sacrifica e Ripesca</span>
+            </button>
+            <button id="cancel-reveal-btn" type="button" class="ghost-btn">
+              Torna al tavolo
+            </button>
+          </div>
+        </div>
+
+        <p class="golden-rule">
+          <strong>Regola d'oro:</strong> sicurezza alla guida e buon senso vengono sempre prima del Mazziere.
+          Se un posto è chiuso o non è serata, sacrifica la carta senza rimorsi.
+        </p>
+      </section>
+
+      <!-- STEP 4: Chiusura / Serata Vissuta -->
+      <section id="step-complete" class="stage-panel hidden" aria-labelledby="complete-heading">
+        <div class="pact-plaque">
+          <div class="plaque-candles" aria-hidden="true">
+            <span class="candle-icon candle-icon--lg">
+              <span class="candle-flame"></span>
+              <span class="candle-wax"></span>
+            </span>
+          </div>
+          <h2 id="complete-heading" class="pact-title">Patto Sigillato</h2>
+          <p id="complete-card-name" class="pact-card-name"></p>
+
+          <div class="tally-box">
+            <span class="tally-label">Serate Vissute Insieme</span>
+            <div id="complete-tally-marks" class="tally-marks" aria-hidden="true"></div>
+            <strong id="complete-streak-number" class="tally-number">1</strong>
+          </div>
+
+          <div id="jolly-unlock-banner" class="jolly-banner hidden">
+            <span class="jolly-badge">CARTA SEGRETA SBLOCCATA</span>
+            <h3 id="jolly-unlock-title" class="jolly-title"></h3>
+            <p id="jolly-unlock-rule" class="jolly-rule"></p>
+          </div>
+
+          <p id="jolly-progress-note" class="jolly-progress-note"></p>
+        </div>
+
+        <div class="table-actions">
+          <button id="new-night-btn" type="button" class="ritual-btn">
+            <span>Torna al Tavolo</span>
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal: Registro Serate & Carte Jolly -->
+  <div id="ledger-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="ledger-title">
+    <div class="modal-parchment">
+      <div class="modal-header">
+        <h2 id="ledger-title" class="modal-title">Intagli sul Tavolo</h2>
+        <button id="close-ledger-btn" type="button" class="modal-close" aria-label="Chiudi">✕</button>
+      </div>
+
+      <div class="ledger-stats">
+        <div class="ledger-stat-card">
+          <span class="stat-label">Serate Vissute</span>
+          <strong id="ledger-streak" class="stat-value">0</strong>
+          <div id="ledger-tally" class="tally-marks tally-marks--dark" aria-hidden="true"></div>
+        </div>
+        <div class="ledger-stat-card">
+          <span class="stat-label">Prossima Carta Jolly</span>
+          <strong id="ledger-next-jolly" class="stat-value">5 serate</strong>
+          <span class="stat-hint">Il contatore non si azzera mai</span>
+        </div>
+      </div>
+
+      <div class="ledger-section">
+        <h3 class="ledger-subtitle">Carte Jolly Sbloccate</h3>
+        <div id="jolly-list" class="jolly-list">
+          <!-- Injected by app.js -->
+        </div>
+      </div>
+
+      <div class="ledger-section">
+        <h3 class="ledger-subtitle">Ultime Carte Giocate</h3>
+        <ul id="history-list" class="history-list">
+          <!-- Injected by app.js -->
+        </ul>
+      </div>
+
+      <div class="ledger-footer">
+        <button id="reset-progress-btn" type="button" class="danger-link">
+          Azzera tacche (solo se vuoi ricominciare)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./cards.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
